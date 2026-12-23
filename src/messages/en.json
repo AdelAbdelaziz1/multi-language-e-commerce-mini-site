@@ -1,0 +1,634 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "search": "Search",
+    "currency": "USD",
+    "searchPlaceholder": "What are you looking for?",
+    "scrollToTop": "Scroll to top",
+    "errorTitle": "Something went wrong",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "language": "Language",
+    "menu": "Menu",
+    "signUp": "Sign up",
+    "shopNow": "Shop now"
+  },
+  "home": {
+    "title": "Everyday essentials, chosen well",
+    "subtitle": "Curated products across electronics, jewellery and clothing — delivered to your door.",
+    "cta": "Shop now",
+    "viewAll": "View all"
+  },
+  "categories": {
+    "womens-fashion": "Woman’s Fashion",
+    "mens-fashion": "Men’s Fashion",
+    "electronics": "Electronics",
+    "jewelery": "Jewellery",
+    "womens-clothing": "Women’s clothing",
+    "mens-clothing": "Men’s clothing",
+    "home-lifestyle": "Home & Lifestyle",
+    "medicine": "Medicine",
+    "sports-outdoor": "Sports & Outdoor",
+    "baby-toys": "Baby’s & Toys",
+    "groceries-pets": "Groceries & Pets",
+    "health-beauty": "Health & Beauty"
+  },
+  "category": {
+    "title": "{name}",
+    "description": "Shop {name} at Exclusive and sort by price.",
+    "sortBy": "Sort by",
+    "sortDefault": "Featured",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "empty": "No products in this category yet.",
+    "allProducts": "All products",
+    "results": "Results"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "addToWishlist": "Add to wishlist",
+    "quickViewLabel": "Quick view {name}",
+    "removeFromWishlist": "Remove from wishlist",
+    "inWishlist": "In wishlist",
+    "description": "Description",
+    "notFound": "Product not found",
+    "new": "NEW",
+    "colour": "Colour",
+    "colourValue": "Colour {value}",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "colourLabel": "Colour:",
+    "sizeLabel": "Size:",
+    "quantity": "Quantity",
+    "relatedHeading": "Related Item",
+    "freeDelivery": "Free Delivery",
+    "freeDeliveryHint": "Enter your postal code for Delivery Availability",
+    "returnDelivery": "Return Delivery",
+    "returnDeliveryHint": "Free 30 Days Delivery Returns.",
+    "details": "Details",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "gallery": "Product images",
+    "viewImage": "View image {index} of {total}",
+    "rated": "Rated {rating} out of 5 from {reviews} reviews",
+    "viewDetails": "View full details",
+    "variantsLoading": "Loading colours and sizes…",
+    "variantsError": "Colours and sizes could not be loaded.",
+    "retry": "Try again",
+    "colourUnavailable": "{value} is out of stock",
+    "sizeUnavailable": "Size {value} is out of stock"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continueShopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to checkout",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "itemAdded": "Added to cart",
+    "breadcrumb": "Cart",
+    "home": "Home",
+    "colProduct": "Product",
+    "colPrice": "Price",
+    "colQuantity": "Quantity",
+    "colSubtotal": "Subtotal",
+    "returnToShop": "Return To Shop",
+    "clearCart": "Clear Cart",
+    "confirmClear": "Click again to confirm",
+    "removed": "“{name}” removed.",
+    "undo": "Undo",
+    "couponPlaceholder": "Coupon Code",
+    "applyCoupon": "Apply Coupon",
+    "couponEmpty": "Enter a coupon code.",
+    "couponInvalid": "This coupon code isn’t valid.",
+    "couponApplied": "Coupon {code} applied: {percent}% off.",
+    "cartTotal": "Cart Total",
+    "discount": "Discount ({code})",
+    "removeDiscount": "Remove",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "freeShippingHint": "Add {amount} more for free shipping.",
+    "proceed": "Proceed to checkout",
+    "itemsInCart": "{count} items in cart",
+    "emptyTitle": "Your cart is empty",
+    "emptyHint": "Add something you love and it will show up here.",
+    "quantityFor": "Quantity for {name}",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "removeLabel": "Remove {name} from cart"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "moveAll": "Move All To Bag",
+    "undo": "Undo",
+    "removed": "“{name}” removed from wishlist.",
+    "moved": "{count} moved to your bag.",
+    "empty": "Your wishlist is empty",
+    "emptyHint": "Tap the heart on any product to save it here for later.",
+    "continue": "Continue Shopping",
+    "addToCart": "Add To Cart",
+    "added": "Added ✓",
+    "new": "NEW",
+    "removeLabel": "Remove {name} from wishlist",
+    "quickViewLabel": "Quick view {name}"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "stepShipping": "Shipping",
+    "stepReview": "Review",
+    "shippingTitle": "Shipping details",
+    "reviewTitle": "Review your order",
+    "placeOrder": "Place Order",
+    "back": "Back",
+    "backHome": "Back to home",
+    "firstName": "First Name",
+    "companyName": "Company Name",
+    "streetAddress": "Street Address",
+    "apartment": "Apartment, floor, etc. (optional)",
+    "city": "Town/City",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "saveInfo": "Save this information for faster check-out next time",
+    "orderSummary": "Order summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount ({code})",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "paymentMethod": "Payment method",
+    "bank": "Bank",
+    "cod": "Cash on delivery",
+    "bankNote": "Bank payment details will be sent to your email after you place the order.",
+    "couponPlaceholder": "Coupon Code",
+    "applyCoupon": "Apply Coupon",
+    "couponEmpty": "Enter a coupon code.",
+    "couponInvalid": "This coupon code isn’t valid.",
+    "couponApplied": "Coupon {code} applied: {percent}% off.",
+    "couponActive": "Coupon {code} is applied.",
+    "fixFields": "Please fix the highlighted fields.",
+    "errFirstName": "Please enter your first name.",
+    "errStreet": "Please enter your street address.",
+    "errCity": "Please enter your town or city.",
+    "errPhone": "Enter a valid phone number.",
+    "errEmail": "Enter a valid email address.",
+    "thankYou": "Thank you! Order placed",
+    "orderLine": "Order #{id} · {count} items · {total}",
+    "payCod": "You’ll pay in cash when your order is delivered.",
+    "payBank": "Bank payment details will be sent to your email.",
+    "confirmationSent": "A confirmation will be sent to {email}.",
+    "continueShopping": "Continue Shopping",
+    "emptyTitle": "Your cart is empty",
+    "emptyHint": "Add a few items before checking out.",
+    "returnToShop": "Return To Shop",
+    "breadcrumbAccount": "Account",
+    "breadcrumbMyAccount": "My Account",
+    "breadcrumbProduct": "Product",
+    "breadcrumbViewCart": "View Cart",
+    "breadcrumbCheckout": "CheckOut",
+    "continueToReview": "Continue to review",
+    "card": "Credit or debit card",
+    "cardStripeNote": "You will continue to Stripe’s secure checkout. In test mode use card 4242 4242 4242 4242.",
+    "cardDemoNote": "Demo mode: no Stripe key is configured, so the card page is simulated and nothing is charged.",
+    "codNote": "You pay in cash when the order arrives.",
+    "continueToPayment": "Continue to payment",
+    "processing": "Processing…",
+    "orderRecorded": "Order received",
+    "paidWithStripe": "Paid with {brand} ending {last4} through Stripe.",
+    "paidWithDemoCard": "Paid with {brand} ending {last4} (demo card, nothing was charged).",
+    "paidWithCard": "Paid by card.",
+    "errPayment": "We could not start the payment. Please try again.",
+    "errSessionExpired": "Your payment session expired. Please start the checkout again.",
+    "errOutOfStock": "One of the items is out of stock in the variant you picked.",
+    "errUnavailable": "One of the items is no longer available.",
+    "errQuantity": "The quantity for one item is too high.",
+    "errEmptyCart": "Your cart is empty.",
+    "errCartTooLarge": "Your cart is too large for one payment. Please split the order.",
+    "errCardName": "Enter the name on the card.",
+    "errCardNumber": "Enter a valid card number.",
+    "errCardExpiry": "Use the MM/YY format.",
+    "errCardExpired": "This card has expired.",
+    "errCardCvc": "Enter the 3 or 4 digit security code.",
+    "paymentPendingTitle": "Payment not completed",
+    "paymentPendingBody": "Stripe has not confirmed this payment yet. If you finished paying, refresh in a minute; nothing is charged twice.",
+    "backToCheckout": "Back to checkout",
+    "noOrderTitle": "No order to show",
+    "noOrderBody": "This page shows the confirmation of an order you just placed. Start a new checkout to see one here.",
+    "orderReferenceMissing": "Order"
+  },
+  "auth": {
+    "sideImageAlt": "Shopping cart, shopping bags and a smartphone",
+    "signup": {
+      "title": "Create an account",
+      "subtitle": "Enter your details below",
+      "name": "Name",
+      "contact": "Email or Phone Number",
+      "password": "Password",
+      "submit": "Create Account",
+      "google": "Sign up with Google",
+      "haveAccount": "Already have account?",
+      "login": "Log in",
+      "googleUnavailable": "Google sign-up is not available yet."
+    },
+    "login": {
+      "title": "Log in to Exclusive",
+      "subtitle": "Enter your details below",
+      "identifier": "Username",
+      "password": "Password",
+      "submit": "Log In",
+      "forgot": "Forgot password?",
+      "newHere": "New here?",
+      "create": "Create an account",
+      "registered": "Account created. You can log in now.",
+      "demo": "Demo account:"
+    },
+    "fields": {
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "pending": "Please wait…"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "name": "Please enter your name.",
+      "invalidContact": "Enter a valid email or phone number.",
+      "minPassword": "Use at least 8 characters.",
+      "invalidCredentials": "Incorrect username or password.",
+      "server": "Couldn’t reach the server. Please try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "contact": {
+    "breadcrumb": "Contact",
+    "home": "Home",
+    "infoAria": "Contact information",
+    "callTitle": "Call To Us",
+    "callText": "We are available 24/7, 7 days a week.",
+    "phoneLabel": "Phone",
+    "writeTitle": "Write To Us",
+    "writeText": "Fill out our form and we will contact you within 24 hours.",
+    "emailLabel": "Emails",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "phonePlaceholder": "Your Phone",
+    "messagePlaceholder": "Your Message",
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "sentButton": "Message Sent",
+    "sent": "Thanks, we'll get back to you within 24 hours.",
+    "errName": "Enter your name",
+    "errEmail": "Enter a valid email address",
+    "errPhone": "Enter a valid phone number",
+    "errMessage": "Write at least 10 characters",
+    "title": "Contact us",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message"
+  },
+  "notFound": {
+    "heading": "404 Not Found",
+    "home": "Home",
+    "breadcrumb": "404 Error",
+    "title": "Page not found",
+    "body": "Your visited page not found. You may go home page.",
+    "backHome": "Back to home page"
+  },
+  "footer": {
+    "subscribe": {
+      "title": "Subscribe",
+      "text": "Get 10% off your first order",
+      "label": "Email address",
+      "placeholder": "Enter your email",
+      "button": "Subscribe",
+      "invalid": "Please enter a valid email address.",
+      "success": "Thanks for subscribing!",
+      "error": "Something went wrong. Please try again."
+    },
+    "support": {
+      "title": "Support",
+      "address": "111 Bijoy sarani, Dhaka, DH 1515, Bangladesh."
+    },
+    "account": {
+      "title": "Account",
+      "myAccount": "My Account",
+      "login": "Login / Register",
+      "cart": "Cart",
+      "wishlist": "Wishlist",
+      "shop": "Shop"
+    },
+    "quickLinks": {
+      "title": "Quick Link",
+      "privacy": "Privacy Policy",
+      "terms": "Terms Of Use",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "about": "About"
+    },
+    "download": {
+      "title": "Download App",
+      "note": "Save $3 with App New User Only",
+      "qrAlt": "QR code to download the app",
+      "googlePlay": "Get it on Google Play",
+      "appStore": "Download on the App Store"
+    },
+    "copyright": "Copyright Rimel {year}. All right reserved"
+  },
+  "promo": {
+    "text": "Summer sale — free express delivery on all orders, 50% off."
+  },
+  "hero": {
+    "label": "Featured offers",
+    "categoriesLabel": "Product categories",
+    "cta": "Shop now",
+    "imageAlt": "iPhone 14 Pro in deep purple, seen from above",
+    "goTo": "Go to slide {index}",
+    "slideStatus": "Slide {index} of {count}",
+    "slide1Eyebrow": "iPhone 14 Series",
+    "slide1Title": "Up to 10% off voucher",
+    "slide2Eyebrow": "Fine jewellery",
+    "slide2Title": "Pieces worth keeping",
+    "slide3Eyebrow": "Women’s fashion",
+    "slide3Title": "New season, new looks",
+    "slide4Eyebrow": "Men’s fashion",
+    "slide4Title": "Everyday pieces, done right",
+    "slide5Eyebrow": "Limited deal",
+    "slide5Title": "Free express delivery this week"
+  },
+  "flashSales": {
+    "eyebrow": "Today’s",
+    "title": "Flash Sales",
+    "previous": "Previous products",
+    "next": "Next products",
+    "viewAll": "View all products",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "loadError": "Couldn’t load today’s deals. Refresh to try again.",
+    "ended": "This sale has ended."
+  },
+  "browse": {
+    "eyebrow": "Categories",
+    "title": "Browse By Category",
+    "previous": "Previous categories",
+    "next": "Next categories"
+  },
+  "bestSelling": {
+    "eyebrow": "This Month",
+    "title": "Best Selling Products",
+    "viewAll": "View All",
+    "loadError": "Couldn't load best selling products. Refresh the page to try again."
+  },
+  "musicBanner": {
+    "eyebrow": "Categories",
+    "title": "Enhance Your Music Experience",
+    "cta": "Buy Now!",
+    "ended": "This offer has ended.",
+    "timerLabel": "Time left for this offer",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "explore": {
+    "eyebrow": "Our Products",
+    "title": "Explore Our Products",
+    "viewAll": "View All Products",
+    "page": "Page {page} of {pages}",
+    "prev": "Previous products",
+    "next": "Next products",
+    "new": "NEW",
+    "color": "Colour {value}",
+    "error": "Couldn't load products. Refresh the page to try again.",
+    "empty": "No products to show right now."
+  },
+  "newArrival": {
+    "eyebrow": "Featured",
+    "title": "New Arrival",
+    "cta": "Shop Now",
+    "tiles": {
+      "ps5": {
+        "title": "PlayStation 5",
+        "text": "Black and White version of the PS5 coming out on sale."
+      },
+      "women": {
+        "title": "Women's Collections",
+        "text": "Featured woman collections that give you another vibe."
+      },
+      "speakers": {
+        "title": "Speakers",
+        "text": "Amazon wireless speakers"
+      },
+      "perfume": {
+        "title": "Perfume",
+        "text": "GUCCI INTENSE OUD EDP"
+      }
+    }
+  },
+  "services": {
+    "aria": "Our services",
+    "items": {
+      "delivery": {
+        "title": "Free and fast delivery",
+        "text": "Free delivery for all orders over $140"
+      },
+      "support": {
+        "title": "24/7 customer service",
+        "text": "Friendly 24/7 customer support"
+      },
+      "guarantee": {
+        "title": "Money back guarantee",
+        "text": "We return money within 30 days"
+      }
+    }
+  },
+  "account": {
+    "menuLabel": "Account menu",
+    "manage": "Manage My Account",
+    "orders": "My Order",
+    "cancellations": "My Cancellations",
+    "reviews": "My Reviews",
+    "logout": "Logout",
+    "login": "Log in",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "signedInAs": "Signed in as"
+  },
+  "justForYou": {
+    "title": "Just For You",
+    "seeAll": "See All"
+  },
+  "accountPage": {
+    "breadcrumb": "My Account",
+    "home": "Home",
+    "welcome": "Welcome!",
+    "navLabel": "Account navigation",
+    "groupManage": "Manage My Account",
+    "myProfile": "My Profile",
+    "addressBook": "Address Book",
+    "paymentOptions": "My Payment Options",
+    "groupOrders": "My Orders",
+    "myReturns": "My Returns",
+    "myCancellations": "My Cancellations",
+    "myWishList": "My WishList",
+    "editProfile": "Edit Your Profile",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "address": "Address",
+    "passwordChanges": "Password Changes",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "passwordMismatch": "The new passwords do not match.",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "saved": "Saved.",
+    "invalidEmail": "Enter a valid email address.",
+    "minPassword": "Password must be at least 8 characters."
+  },
+  "aboutPage": {
+    "breadcrumb": "About",
+    "home": "Home",
+    "heading": "Our Story",
+    "p1": "Launched in 2015, Exclusive is South Asia's premier online shopping marketplace with an active presence in Bangladesh. Supported by a wide range of tailored marketing, data and service solutions, Exclusive has 10,500 sellers and 300 brands and serves 3 million customers across the region.",
+    "p2": "Exclusive has more than 1 Million products to offer, growing at a very fast pace. Exclusive offers a diverse assortment in categories ranging from consumer.",
+    "imageAlt": "Two women holding shopping bags while looking at a smartphone",
+    "stats": {
+      "ariaLabel": "Exclusive statistics",
+      "sellers": "Sellers active on our site",
+      "monthlySales": "Monthly Product Sale",
+      "activeCustomers": "Customer active in our site",
+      "annualSales": "Annual gross sale in our site"
+    },
+    "team": {
+      "heading": "Our Team",
+      "tomRole": "Founder & Chairman",
+      "emmaRole": "Managing Director",
+      "willRole": "Product Designer",
+      "social": {
+        "twitter": "Twitter",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn"
+      }
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Exclusive – Online Store for Electronics, Jewellery & Clothing",
+      "description": "Shop electronics, jewellery and clothing for men and women, with secure checkout."
+    },
+    "products": {
+      "title": "All products",
+      "description": "Browse every product and sort by price."
+    },
+    "about": {
+      "title": "About us",
+      "description": "The story and team behind the Exclusive store."
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Reach the Exclusive team by phone, email or our contact form."
+    },
+    "cart": {
+      "title": "Your cart",
+      "description": "Review the items in your cart."
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "description": "Your saved products."
+    },
+    "checkout": {
+      "title": "Checkout",
+      "description": "Enter shipping details and place your order."
+    },
+    "account": {
+      "title": "My account",
+      "description": "Manage your profile."
+    },
+    "login": {
+      "title": "Log in",
+      "description": "Log in to your Exclusive account."
+    },
+    "signup": {
+      "title": "Create an account",
+      "description": "Sign up for an Exclusive account."
+    },
+    "productDescription": "Buy {name} for ${price} at Exclusive."
+  },
+  "info": {
+    "home": "Back to home",
+    "forgot-password": {
+      "title": "Forgot password",
+      "body": "Password reset is not available in this demo, because FakeStoreAPI has no reset endpoint."
+    },
+    "privacy-policy": {
+      "title": "Privacy policy",
+      "body": "This is a demo store. Cart, wishlist and saved form details stay in your browser."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "body": "This is a demo store. No real orders are placed and no payments are taken."
+    },
+    "faq": {
+      "title": "FAQ",
+      "body": "Is this a real store? No, it is a demo, so orders are not shipped."
+    },
+    "orders": {
+      "title": "My orders",
+      "body": "There is no order history to show yet."
+    },
+    "cancellations": {
+      "title": "My cancellations",
+      "body": "There are no cancelled orders."
+    },
+    "reviews": {
+      "title": "My reviews",
+      "body": "You have not written any reviews yet."
+    }
+  },
+  "toast": {
+    "login": "Welcome back",
+    "logout": "Logged out",
+    "wishlistAdded": "Added to wishlist",
+    "wishlistRemoved": "Removed from wishlist"
+  },
+  "pay": {
+    "title": "Card payment",
+    "demoNotice": "Demo payment page: the card is validated and nothing is charged.",
+    "nameOnCard": "Name on card",
+    "cardNumber": "Card number",
+    "expiry": "Expiry date",
+    "cvc": "Security code",
+    "payNow": "Pay {total}",
+    "processing": "Processing…",
+    "failed": "Payment failed",
+    "securityNote": "Card details are checked on the server and never stored. Only the card brand and last four digits are kept.",
+    "sentTo": "A receipt will be sent to {email}."
+  },
+  "orders": {
+    "title": "My orders",
+    "subtitle": "Orders are kept in this browser only: this build has no database.",
+    "emptyTitle": "No orders yet",
+    "emptyBody": "Once you place an order it shows up here with its items and payment status.",
+    "startShopping": "Start shopping",
+    "statusPaid": "Paid",
+    "statusAwaiting": "Awaiting payment",
+    "viewOrders": "View my orders",
+    "method": {
+      "card": "Card",
+      "bank": "Bank transfer",
+      "cod": "Cash on delivery"
+    }
+  }
+}

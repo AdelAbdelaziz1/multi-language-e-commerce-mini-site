@@ -1,0 +1,158 @@
+'use client';
+
+import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  image: string;
+  socials: { label: string; href: string; kind: 'twitter' | 'instagram' | 'linkedin' }[];
+};
+
+const SLIDES = 5;
+
+function SocialIcon({ kind }: { kind: 'twitter' | 'instagram' | 'linkedin' }) {
+  if (kind === 'twitter') {
+    return (
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    );
+  }
+  if (kind === 'linkedin') {
+    return (
+      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4v12h-4V8zm7.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V20h-4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V20H8V8z" />
+    );
+  }
+  return (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.5" cy="6.5" r="1.1" />
+    </>
+  );
+}
+
+/** Rotates the roster so each slide shows a different order; repeats are fine. */
+function slideMembers(members: TeamMember[], slide: number) {
+  if (members.length === 0) return [];
+  return Array.from({ length: Math.min(3, members.length) }, (_, i) => members[(slide + i) % members.length]);
+}
+
+export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'ltr' | 'rtl' }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStart = useRef<number | null>(null);
+
+  const go = useCallback((next: number) => setIndex(((next % SLIDES) + SLIDES) % SLIDES), []);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setIndex((current) => (current + 1) % SLIDES), 6000);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  return (
+    <div
+      className="relative"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={members.map((member) => member.name).join(', ')}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowRight') go(dir === 'rtl' ? index - 1 : index + 1);
+        if (event.key === 'ArrowLeft') go(dir === 'rtl' ? index + 1 : index - 1);
+      }}
+      onTouchStart={(event) => {
+        touchStart.current = event.touches[0].clientX;
+      }}
+      onTouchEnd={(event) => {
+        if (touchStart.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchStart.current;
+        if (Math.abs(delta) > 50) {
+          const step = delta < 0 ? 1 : -1;
+          go(index + (dir === 'rtl' ? -step : step));
+        }
+        touchStart.current = null;
+      }}
+    >
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+          style={{ transform: `translateX(${(dir === 'rtl' ? 1 : -1) * index * 100}%)` }}
+        >
+          {Array.from({ length: SLIDES }).map((_, slide) => (
+            <div
+              key={slide}
+              className="w-full shrink-0"
+              aria-hidden={slide !== index}
+              inert={slide !== index}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${slide + 1} / ${SLIDES}`}
+            >
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
+                {slideMembers(members, slide).map((member, position) => (
+                  <article key={`${slide}-${position}`} className="flex flex-col gap-8">
+                    <div className="relative h-[320px] w-full overflow-hidden rounded bg-[#F5F5F5] sm:h-[380px] lg:h-[430px]">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 370px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-2">
+                        <h3 className="text-2xl font-medium leading-[30px] tracking-[0.04em] text-black lg:text-[32px]">
+                          {member.name}
+                        </h3>
+                        <p className="text-base leading-6 text-black">{member.role}</p>
+                      </div>
+
+                      <div className="flex items-center gap-4">
+                        {member.socials.map((social) => (
+                          <a
+                            key={social.label}
+                            href={social.href}
+                            aria-label={`${member.name} · ${social.label}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-black transition-colors hover:text-[#DB4444] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DB4444]"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="currentColor">
+                              <SocialIcon kind={social.kind} />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-10 flex items-center justify-center gap-3">
+        {Array.from({ length: SLIDES }).map((_, dot) => (
+          <button
+            key={dot}
+            type="button"
+            onClick={() => go(dot)}
+            aria-label={`${dot + 1} / ${SLIDES}`}
+            aria-current={dot === index}
+            className={`inline-block rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444] ${
+              dot === index ? 'size-4 border-2 border-black/30 bg-[#DB4444]' : 'size-3 bg-black/30 hover:bg-black/50'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

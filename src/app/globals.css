@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme inline {
+  /* Latin falls to Poppins, Arabic has no Poppins glyphs so it falls to Cairo. */
+  --font-sans: var(--font-poppins-face), var(--font-cairo-face), ui-sans-serif, system-ui, sans-serif;
+  --font-poppins: var(--font-poppins-face), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-face), var(--font-poppins-face), ui-sans-serif, sans-serif;
+  --font-display: var(--font-inter-face), var(--font-poppins-face), ui-sans-serif, sans-serif;
+  --color-brand: #DB4444;
+}
+
+:root {
+  color-scheme: light;
+  /* HeroUI theme, aligned with the Figma brand colour. */
+  --accent: #DB4444;
+  --accent-foreground: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic text sits slightly larger for the same optical size. */
+[dir="rtl"] body {
+  line-height: 1.8;
+}
+
+/*
+ * Below the desktop grid the PS5 artwork ends mid-card, so its reflection would
+ * stop on a straight line. A short fade hides that edge; on desktop the artwork
+ * sits on the tile's own edge, so it stays untouched.
+ */
+.mask-edge-bottom {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 12%);
+  mask-image: linear-gradient(to top, transparent, #000 12%);
+}
+
+@media (min-width: 1024px) {
+  .mask-edge-bottom {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

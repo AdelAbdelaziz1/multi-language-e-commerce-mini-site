@@ -1,0 +1,634 @@
+{
+  "common": {
+    "loading": "جارٍ التحميل…",
+    "retry": "أعد المحاولة",
+    "close": "إغلاق",
+    "search": "بحث",
+    "currency": "دولار",
+    "searchPlaceholder": "ما الذي تبحث عنه؟",
+    "scrollToTop": "العودة إلى أعلى الصفحة",
+    "errorTitle": "حدث خطأ ما",
+    "skipToContent": "تخطَّ إلى المحتوى"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "categories": "الأقسام",
+    "about": "من نحن",
+    "contact": "تواصل معنا",
+    "cart": "السلة",
+    "wishlist": "المفضلة",
+    "account": "الحساب",
+    "language": "اللغة",
+    "menu": "القائمة",
+    "signUp": "إنشاء حساب",
+    "shopNow": "تسوّق الآن"
+  },
+  "home": {
+    "title": "كل ما تحتاجه في مكان واحد",
+    "subtitle": "منتجات مختارة من الإلكترونيات والمجوهرات والملابس — تُوصَّل إلى باب منزلك.",
+    "cta": "تسوّق الآن",
+    "viewAll": "عرض الكل"
+  },
+  "categories": {
+    "womens-fashion": "أزياء نسائية",
+    "mens-fashion": "أزياء رجالية",
+    "electronics": "إلكترونيات",
+    "jewelery": "مجوهرات",
+    "womens-clothing": "ملابس نسائية",
+    "mens-clothing": "ملابس رجالية",
+    "home-lifestyle": "المنزل",
+    "medicine": "أدوية",
+    "sports-outdoor": "رياضة",
+    "baby-toys": "أطفال وألعاب",
+    "groceries-pets": "بقالة وحيوانات",
+    "health-beauty": "صحة وجمال"
+  },
+  "category": {
+    "title": "{name}",
+    "description": "تسوّق {name} من Exclusive ورتّب النتائج حسب السعر.",
+    "sortBy": "ترتيب حسب",
+    "sortDefault": "المميزة",
+    "sortPriceAsc": "السعر: من الأقل للأعلى",
+    "sortPriceDesc": "السعر: من الأعلى للأقل",
+    "empty": "لا توجد منتجات في هذا القسم بعد.",
+    "allProducts": "كل المنتجات",
+    "results": "النتائج"
+  },
+  "product": {
+    "addToCart": "أضف إلى السلة",
+    "addToWishlist": "أضف إلى المفضلة",
+    "quickViewLabel": "نظرة سريعة على {name}",
+    "removeFromWishlist": "إزالة من المفضلة",
+    "inWishlist": "في المفضلة",
+    "description": "الوصف",
+    "notFound": "المنتج غير موجود",
+    "new": "جديد",
+    "colour": "اللون",
+    "colourValue": "اللون {value}",
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر",
+    "colourLabel": "اللون:",
+    "sizeLabel": "المقاس:",
+    "quantity": "الكمية",
+    "relatedHeading": "منتجات مشابهة",
+    "freeDelivery": "توصيل مجاني",
+    "freeDeliveryHint": "أدخل الرمز البريدي لمعرفة مدى توفّر التوصيل",
+    "returnDelivery": "استرجاع",
+    "returnDeliveryHint": "استرجاع مجاني خلال 30 يومًا.",
+    "details": "التفاصيل",
+    "breadcrumb": "مسار التنقل",
+    "home": "الرئيسية",
+    "gallery": "صور المنتج",
+    "viewImage": "اعرض صورة {index} من {total}",
+    "rated": "التقييم {rating} من 5، وعدد المراجعات {reviews}",
+    "viewDetails": "عرض التفاصيل الكاملة",
+    "variantsLoading": "جارٍ تحميل الألوان والمقاسات…",
+    "variantsError": "تعذر تحميل الألوان والمقاسات.",
+    "retry": "إعادة المحاولة",
+    "colourUnavailable": "{value} غير متوفر",
+    "sizeUnavailable": "المقاس {value} غير متوفر"
+  },
+  "cart": {
+    "title": "سلة الشراء",
+    "empty": "السلة فارغة.",
+    "continueShopping": "متابعة التسوق",
+    "subtotal": "الإجمالي الفرعي",
+    "checkout": "إتمام الشراء",
+    "remove": "إزالة",
+    "quantity": "الكمية",
+    "itemAdded": "تمت الإضافة إلى السلة",
+    "breadcrumb": "السلة",
+    "home": "الرئيسية",
+    "colProduct": "المنتج",
+    "colPrice": "السعر",
+    "colQuantity": "الكمية",
+    "colSubtotal": "الإجمالي",
+    "returnToShop": "العودة إلى التسوق",
+    "clearCart": "إفراغ السلة",
+    "confirmClear": "اضغط مرة أخرى للتأكيد",
+    "removed": "تمت إزالة «{name}».",
+    "undo": "تراجع",
+    "couponPlaceholder": "كود الخصم",
+    "applyCoupon": "تطبيق الكوبون",
+    "couponEmpty": "أدخل كود الخصم أولًا.",
+    "couponInvalid": "هذا الكود غير صحيح.",
+    "couponApplied": "تم تطبيق {code}: خصم {percent}%.",
+    "cartTotal": "إجمالي السلة",
+    "discount": "خصم ({code})",
+    "removeDiscount": "إزالة",
+    "shipping": "الشحن",
+    "free": "مجاني",
+    "total": "الإجمالي",
+    "freeShippingHint": "أضف {amount} ليصبح التوصيل مجانيًا.",
+    "proceed": "متابعة الدفع",
+    "itemsInCart": "{count} قطعة في السلة",
+    "emptyTitle": "السلة فارغة",
+    "emptyHint": "أضف أي منتج يعجبك وستجده هنا.",
+    "quantityFor": "الكمية من {name}",
+    "increase": "زيادة الكمية",
+    "decrease": "تقليل الكمية",
+    "removeLabel": "إزالة {name} من السلة"
+  },
+  "wishlist": {
+    "title": "قائمة الأمنيات",
+    "moveAll": "نقل الكل إلى السلة",
+    "undo": "تراجع",
+    "removed": "تم حذف «{name}» من قائمة الأمنيات.",
+    "moved": "تم نقل {count} إلى السلة.",
+    "empty": "قائمة الأمنيات فارغة",
+    "emptyHint": "اضغط على القلب في أي منتج وستجده هنا.",
+    "continue": "متابعة التسوق",
+    "addToCart": "أضف إلى السلة",
+    "added": "تمت الإضافة ✓",
+    "new": "جديد",
+    "removeLabel": "حذف {name} من قائمة الأمنيات",
+    "quickViewLabel": "نظرة سريعة على {name}"
+  },
+  "checkout": {
+    "title": "إتمام الشراء",
+    "stepShipping": "الشحن",
+    "stepReview": "المراجعة",
+    "shippingTitle": "بيانات الشحن",
+    "reviewTitle": "راجع طلبك",
+    "placeOrder": "تأكيد الطلب",
+    "back": "رجوع",
+    "backHome": "العودة إلى الرئيسية",
+    "firstName": "الاسم الأول",
+    "companyName": "اسم الشركة",
+    "streetAddress": "العنوان",
+    "apartment": "الشقة أو الدور (اختياري)",
+    "city": "المدينة",
+    "phone": "رقم الهاتف",
+    "email": "البريد الإلكتروني",
+    "saveInfo": "احفظ بياناتي لتسريع الطلب في المرة القادمة",
+    "orderSummary": "ملخص الطلب",
+    "subtotal": "الإجمالي الفرعي",
+    "discount": "خصم ({code})",
+    "shipping": "الشحن",
+    "free": "مجاني",
+    "total": "الإجمالي",
+    "paymentMethod": "طريقة الدفع",
+    "bank": "تحويل بنكي",
+    "cod": "الدفع عند الاستلام",
+    "bankNote": "ستصلك بيانات التحويل على بريدك بعد تأكيد الطلب.",
+    "couponPlaceholder": "كود الخصم",
+    "applyCoupon": "تطبيق الكوبون",
+    "couponEmpty": "أدخل كود الخصم أولًا.",
+    "couponInvalid": "هذا الكود غير صحيح.",
+    "couponApplied": "تم تطبيق {code}: خصم {percent}%.",
+    "couponActive": "تم تطبيق كود {code}.",
+    "fixFields": "راجع الحقول المعلّمة بالأحمر.",
+    "errFirstName": "أدخل اسمك الأول.",
+    "errStreet": "أدخل عنوانك.",
+    "errCity": "أدخل المدينة.",
+    "errPhone": "رقم الهاتف غير صحيح.",
+    "errEmail": "البريد الإلكتروني غير صحيح.",
+    "thankYou": "شكرًا لك! تم تسجيل طلبك",
+    "orderLine": "طلب رقم {id} · {count} قطعة · {total}",
+    "payCod": "سيتم الدفع نقدًا عند استلام الطلب.",
+    "payBank": "ستصلك بيانات التحويل على بريدك.",
+    "confirmationSent": "سيصلك تأكيد على {email}.",
+    "continueShopping": "متابعة التسوق",
+    "emptyTitle": "السلة فارغة",
+    "emptyHint": "أضف بعض المنتجات قبل إتمام الدفع.",
+    "returnToShop": "العودة إلى التسوق",
+    "breadcrumbAccount": "الحساب",
+    "breadcrumbMyAccount": "حسابي",
+    "breadcrumbProduct": "المنتج",
+    "breadcrumbViewCart": "السلة",
+    "breadcrumbCheckout": "إتمام الشراء",
+    "continueToReview": "متابعة للمراجعة",
+    "card": "بطاقة ائتمان أو خصم",
+    "cardStripeNote": "ستنتقل إلى صفحة الدفع الآمنة في Stripe. في وضع الاختبار استخدم البطاقة 4242 4242 4242 4242.",
+    "cardDemoNote": "وضع تجريبي: لا توجد مفاتيح Stripe مهيأة، لذا صفحة البطاقة محاكاة ولا يُخصم أي مبلغ.",
+    "codNote": "تدفع نقدًا عند استلام الطلب.",
+    "continueToPayment": "المتابعة إلى الدفع",
+    "processing": "جارٍ التنفيذ…",
+    "orderRecorded": "تم استلام طلبك",
+    "paidWithStripe": "تم الدفع ببطاقة {brand} المنتهية بالأرقام {last4} عبر Stripe.",
+    "paidWithDemoCard": "تم الدفع ببطاقة {brand} المنتهية بالأرقام {last4} (بطاقة تجريبية، لم يُخصم أي مبلغ).",
+    "paidWithCard": "تم الدفع بالبطاقة.",
+    "errPayment": "تعذر بدء عملية الدفع. حاول مرة أخرى.",
+    "errSessionExpired": "انتهت جلسة الدفع. ابدأ إتمام الشراء من جديد.",
+    "errOutOfStock": "أحد المنتجات غير متوفر بالمقاس أو اللون المختار.",
+    "errUnavailable": "أحد المنتجات لم يعد متاحًا.",
+    "errQuantity": "الكمية المطلوبة من أحد المنتجات كبيرة جدًا.",
+    "errEmptyCart": "السلة فارغة.",
+    "errCartTooLarge": "السلة أكبر من أن تُدفع في عملية واحدة. قسّم الطلب على عمليتين.",
+    "errCardName": "أدخل الاسم المكتوب على البطاقة.",
+    "errCardNumber": "أدخل رقم بطاقة صحيحًا.",
+    "errCardExpiry": "استخدم الصيغة شهر/سنة مثل 09/27.",
+    "errCardExpired": "انتهت صلاحية هذه البطاقة.",
+    "errCardCvc": "أدخل رمز الأمان المكوّن من ثلاثة أو أربعة أرقام.",
+    "paymentPendingTitle": "لم يكتمل الدفع",
+    "paymentPendingBody": "لم يؤكد Stripe هذه العملية بعد. إذا أكملت الدفع فحدّث الصفحة بعد دقيقة، ولن يُخصم المبلغ مرتين.",
+    "backToCheckout": "العودة إلى إتمام الشراء",
+    "noOrderTitle": "لا يوجد طلب لعرضه",
+    "noOrderBody": "هذه الصفحة تعرض تأكيد طلب أتممته للتو. ابدأ عملية شراء جديدة ليظهر هنا.",
+    "orderReferenceMissing": "طلب"
+  },
+  "auth": {
+    "sideImageAlt": "عربة تسوق وحقائب وهواتف",
+    "signup": {
+      "title": "أنشئ حساب",
+      "subtitle": "أدخل بياناتك أدناه",
+      "name": "الاسم",
+      "contact": "البريد الإلكتروني أو رقم الهاتف",
+      "password": "كلمة المرور",
+      "submit": "إنشاء الحساب",
+      "google": "التسجيل بحساب Google",
+      "haveAccount": "هل لديك حساب بالفعل؟",
+      "login": "تسجيل الدخول",
+      "googleUnavailable": "التسجيل بحساب Google غير متاح حالياً."
+    },
+    "login": {
+      "title": "تسجيل الدخول إلى Exclusive",
+      "subtitle": "أدخل بياناتك أدناه",
+      "identifier": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "forgot": "هل نسيت كلمة المرور؟",
+      "newHere": "هل تسجّل الدخول لأول مرة؟",
+      "create": "أنشئ حساب",
+      "registered": "تم إنشاء الحساب، يمكنك تسجيل الدخول الآن.",
+      "demo": "حساب تجريبي:"
+    },
+    "fields": {
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "pending": "يرجى الانتظار…"
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "name": "أدخل اسمك.",
+      "invalidContact": "أدخل بريدًا إلكترونيًا أو رقم هاتف صحيحًا.",
+      "minPassword": "استخدم 8 أحرف على الأقل.",
+      "invalidCredentials": "بيانات الدخول غير صحيحة.",
+      "server": "تعذّر الاتصال بالخادم، يرجى المحاولة مرة أخرى.",
+      "unknown": "حدثت مشكلة، يرجى المحاولة مرة أخرى."
+    }
+  },
+  "contact": {
+    "breadcrumb": "تواصل معنا",
+    "home": "الرئيسية",
+    "infoAria": "بيانات التواصل",
+    "callTitle": "اتصل بنا",
+    "callText": "نحن متاحون 24 ساعة طوال أيام الأسبوع.",
+    "phoneLabel": "الهاتف",
+    "writeTitle": "راسلنا",
+    "writeText": "املأ النموذج وسنرد عليك خلال 24 ساعة.",
+    "emailLabel": "البريد الإلكتروني",
+    "namePlaceholder": "الاسم",
+    "emailPlaceholder": "البريد الإلكتروني",
+    "phonePlaceholder": "رقم الهاتف",
+    "messagePlaceholder": "رسالتك",
+    "submit": "إرسال الرسالة",
+    "sending": "جارٍ الإرسال...",
+    "sentButton": "تم الإرسال",
+    "sent": "شكرًا لك، سنرد عليك خلال 24 ساعة.",
+    "errName": "أدخل اسمك",
+    "errEmail": "أدخل بريدًا إلكترونيًا صحيحًا",
+    "errPhone": "أدخل رقم هاتف صحيحًا",
+    "errMessage": "يجب أن تكون الرسالة 10 أحرف على الأقل",
+    "title": "تواصل معنا",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "message": "الرسالة"
+  },
+  "notFound": {
+    "heading": "404 — الصفحة غير موجودة",
+    "home": "الرئيسية",
+    "breadcrumb": "خطأ 404",
+    "title": "الصفحة غير موجودة",
+    "body": "الصفحة التي تبحث عنها غير موجودة. يمكنك العودة إلى الصفحة الرئيسية.",
+    "backHome": "العودة إلى الصفحة الرئيسية"
+  },
+  "footer": {
+    "subscribe": {
+      "title": "اشترك",
+      "text": "خصم 10% على أول طلب",
+      "label": "البريد الإلكتروني",
+      "placeholder": "أدخل بريدك الإلكتروني",
+      "button": "اشترك",
+      "invalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "success": "تم الاشتراك، شكراً!",
+      "error": "حدثت مشكلة، يرجى المحاولة مرة أخرى."
+    },
+    "support": {
+      "title": "الدعم",
+      "address": "111 Bijoy sarani, Dhaka, DH 1515, Bangladesh."
+    },
+    "account": {
+      "title": "الحساب",
+      "myAccount": "حسابي",
+      "login": "تسجيل الدخول / إنشاء حساب",
+      "cart": "السلة",
+      "wishlist": "المفضلة",
+      "shop": "تسوّق"
+    },
+    "quickLinks": {
+      "title": "روابط سريعة",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام",
+      "faq": "الأسئلة الشائعة",
+      "contact": "تواصل معنا",
+      "about": "من نحن"
+    },
+    "download": {
+      "title": "حمّل التطبيق",
+      "note": "وفّر 3 دولارات لمستخدمي التطبيق الجدد",
+      "qrAlt": "كود QR لتحميل التطبيق",
+      "googlePlay": "احصل عليه من Google Play",
+      "appStore": "احصل عليه من App Store"
+    },
+    "copyright": "حقوق النشر لـ Rimel {year}. جميع الحقوق محفوظة."
+  },
+  "promo": {
+    "text": "تخفيضات الصيف — توصيل سريع مجاني على جميع الطلبات، وخصم ٥٠٪."
+  },
+  "hero": {
+    "label": "عروض مميزة",
+    "categoriesLabel": "أقسام المنتجات",
+    "cta": "تسوّق الآن",
+    "imageAlt": "آيفون ١٤ برو باللون البنفسجي من فوق",
+    "goTo": "اذهب إلى الشريحة {index}",
+    "slideStatus": "الشريحة {index} من {count}",
+    "slide1Eyebrow": "سلسلة آيفون ١٤",
+    "slide1Title": "خصم يصل إلى ١٠٪ على قسيمة الشراء",
+    "slide2Eyebrow": "مجوهرات فاخرة",
+    "slide2Title": "قطع تستحق أن تبقى معك",
+    "slide3Eyebrow": "أزياء نسائية",
+    "slide3Title": "موسم جديد وإطلالات جديدة",
+    "slide4Eyebrow": "أزياء رجالية",
+    "slide4Title": "قطع يومية بذوق",
+    "slide5Eyebrow": "عرض محدود",
+    "slide5Title": "توصيل سريع مجاني هذا الأسبوع"
+  },
+  "flashSales": {
+    "eyebrow": "عروض اليوم",
+    "title": "تخفيضات سريعة",
+    "previous": "المنتجات السابقة",
+    "next": "المنتجات التالية",
+    "viewAll": "عرض كل المنتجات",
+    "days": "يوم",
+    "hours": "ساعة",
+    "minutes": "دقيقة",
+    "seconds": "ثانية",
+    "loadError": "تعذّر تحميل عروض اليوم. يرجى تحديث الصفحة.",
+    "ended": "انتهى هذا العرض."
+  },
+  "browse": {
+    "eyebrow": "الأقسام",
+    "title": "تصفح حسب القسم",
+    "previous": "الأقسام السابقة",
+    "next": "الأقسام التالية"
+  },
+  "bestSelling": {
+    "eyebrow": "هذا الشهر",
+    "title": "الأكثر مبيعًا",
+    "viewAll": "عرض الكل",
+    "loadError": "تعذّر تحميل الأكثر مبيعًا. يرجى تحديث الصفحة والمحاولة مرة أخرى."
+  },
+  "musicBanner": {
+    "eyebrow": "الأقسام",
+    "title": "استمتع بتجربة صوتية أفضل",
+    "cta": "اشترِ الآن",
+    "ended": "انتهى هذا العرض.",
+    "timerLabel": "الوقت المتبقي للعرض",
+    "days": "يوم",
+    "hours": "ساعة",
+    "minutes": "دقيقة",
+    "seconds": "ثانية"
+  },
+  "explore": {
+    "eyebrow": "منتجاتنا",
+    "title": "اكتشف منتجاتنا",
+    "viewAll": "عرض كل المنتجات",
+    "page": "صفحة {page} من {pages}",
+    "prev": "منتجات سابقة",
+    "next": "منتجات لاحقة",
+    "new": "جديد",
+    "color": "اللون {value}",
+    "error": "تعذّر تحميل المنتجات. يرجى تحديث الصفحة.",
+    "empty": "لا توجد منتجات حاليًا."
+  },
+  "newArrival": {
+    "eyebrow": "مختارة",
+    "title": "وصل حديثًا",
+    "cta": "اشتري الآن",
+    "tiles": {
+      "ps5": {
+        "title": "بلايستيشن 5",
+        "text": "نسخة بالأبيض والأسود من PS5 متاحة للبيع الآن."
+      },
+      "women": {
+        "title": "تشكيلات نسائية",
+        "text": "تشكيلات نسائية مختارة تمنحك إحساسًا مختلفًا."
+      },
+      "speakers": {
+        "title": "سماعات",
+        "text": "سماعات أمازون اللاسلكية"
+      },
+      "perfume": {
+        "title": "برفان",
+        "text": "جوتشي إنتنس عود EDP"
+      }
+    }
+  },
+  "services": {
+    "aria": "خدماتنا",
+    "items": {
+      "delivery": {
+        "title": "توصيل مجاني وسريع",
+        "text": "توصيل مجاني لجميع الطلبات التي تتجاوز 140 دولارًا"
+      },
+      "support": {
+        "title": "خدمة عملاء 24/7",
+        "text": "فريق دعم ودود على مدار الساعة"
+      },
+      "guarantee": {
+        "title": "ضمان استرداد المبلغ",
+        "text": "نعيد لك المبلغ خلال 30 يومًا."
+      }
+    }
+  },
+  "account": {
+    "menuLabel": "قائمة الحساب",
+    "manage": "إدارة حسابي",
+    "orders": "طلباتي",
+    "cancellations": "إلغاءاتي",
+    "reviews": "تقييماتي",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "cart": "السلة",
+    "wishlist": "المفضلة",
+    "signedInAs": "مسجّل الدخول باسم"
+  },
+  "justForYou": {
+    "title": "مخصص لك",
+    "seeAll": "عرض الكل"
+  },
+  "accountPage": {
+    "breadcrumb": "حسابي",
+    "home": "الرئيسية",
+    "welcome": "أهلًا بك",
+    "navLabel": "قائمة الحساب",
+    "groupManage": "إدارة حسابي",
+    "myProfile": "ملفي الشخصي",
+    "addressBook": "دفتر العناوين",
+    "paymentOptions": "طرق الدفع",
+    "groupOrders": "طلباتي",
+    "myReturns": "المرتجعات",
+    "myCancellations": "الإلغاءات",
+    "myWishList": "قائمة الأمنيات",
+    "editProfile": "تعديل الملف الشخصي",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "passwordChanges": "تغيير كلمة المرور",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور الجديدة",
+    "passwordMismatch": "كلمة المرور الجديدة غير متطابقة.",
+    "cancel": "إلغاء",
+    "save": "حفظ التعديلات",
+    "saved": "تم الحفظ.",
+    "invalidEmail": "اكتب بريدًا إلكترونيًا صحيحًا.",
+    "minPassword": "كلمة المرور يجب ألا تقل عن 8 أحرف."
+  },
+  "aboutPage": {
+    "breadcrumb": "من نحن",
+    "home": "الرئيسية",
+    "heading": "قصتنا",
+    "p1": "تأسست إكسلوسيف عام 2015، وأصبحت من أكبر أسواق التسوق الإلكتروني في جنوب آسيا ولها حضور قوي في بنجلاديش. وبدعم من حلول متكاملة للتسويق والبيانات والخدمات، تضم المنصة 10,500 بائع و300 علامة تجارية وتخدم 3 ملايين عميل في المنطقة.",
+    "p2": "تضم إكسلوسيف أكثر من مليون منتج، وهي تنمو بوتيرة سريعة. نقدّم تشكيلة متنوعة من الأقسام تبدأ من المنتجات الاستهلاكية.",
+    "imageAlt": "امرأتان تحملان أكياس تسوق وتنظران إلى الهاتف",
+    "stats": {
+      "ariaLabel": "إحصائيات إكسلوسيف",
+      "sellers": "بائع نشط على الموقع",
+      "monthlySales": "مبيعات المنتجات الشهرية",
+      "activeCustomers": "عميل نشط على الموقع",
+      "annualSales": "إجمالي المبيعات السنوية"
+    },
+    "team": {
+      "heading": "فريقنا",
+      "tomRole": "المؤسس ورئيس مجلس الإدارة",
+      "emmaRole": "العضو المنتدب",
+      "willRole": "مصمم منتجات",
+      "social": {
+        "twitter": "تويتر",
+        "instagram": "إنستجرام",
+        "linkedin": "لينكدإن"
+      }
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Exclusive – متجر إلكتروني للإلكترونيات والمجوهرات والملابس",
+      "description": "تسوّق الإلكترونيات والمجوهرات والملابس الرجالية والنسائية مع إتمام طلب آمن."
+    },
+    "products": {
+      "title": "كل المنتجات",
+      "description": "تصفّح كل المنتجات ورتّبها حسب السعر."
+    },
+    "about": {
+      "title": "من نحن",
+      "description": "قصة متجر Exclusive وفريق العمل."
+    },
+    "contact": {
+      "title": "تواصل معنا",
+      "description": "تواصل مع فريق Exclusive عبر الهاتف أو البريد الإلكتروني أو نموذج التواصل."
+    },
+    "cart": {
+      "title": "سلة التسوق",
+      "description": "راجع المنتجات الموجودة في سلتك."
+    },
+    "wishlist": {
+      "title": "المفضلة",
+      "description": "المنتجات التي حفظتها."
+    },
+    "checkout": {
+      "title": "إتمام الطلب",
+      "description": "أدخل بيانات الشحن وأكّد طلبك."
+    },
+    "account": {
+      "title": "حسابي",
+      "description": "إدارة ملفك الشخصي."
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "description": "سجّل الدخول إلى حسابك في Exclusive."
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "description": "أنشئ حساباً جديداً في Exclusive."
+    },
+    "productDescription": "اشترِ {name} بسعر {price} دولار من Exclusive."
+  },
+  "info": {
+    "home": "العودة للرئيسية",
+    "forgot-password": {
+      "title": "نسيت كلمة المرور",
+      "body": "استرجاع كلمة المرور غير متاح في هذه النسخة التجريبية لأن FakeStoreAPI لا يدعمه."
+    },
+    "privacy-policy": {
+      "title": "سياسة الخصوصية",
+      "body": "هذا متجر تجريبي. تبقى السلة والمفضلة وبيانات النماذج المحفوظة في متصفحك."
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "body": "هذا متجر تجريبي. لا يتم تنفيذ طلبات حقيقية ولا تحصيل أي مدفوعات."
+    },
+    "faq": {
+      "title": "الأسئلة الشائعة",
+      "body": "هل هذا متجر حقيقي؟ لا، هذا متجر تجريبي ولا يتم شحن أي طلبات."
+    },
+    "orders": {
+      "title": "طلباتي",
+      "body": "لا يوجد سجل طلبات لعرضه حالياً."
+    },
+    "cancellations": {
+      "title": "الطلبات الملغاة",
+      "body": "لا توجد طلبات ملغاة."
+    },
+    "reviews": {
+      "title": "مراجعاتي",
+      "body": "لم تكتب أي مراجعات بعد."
+    }
+  },
+  "toast": {
+    "login": "أهلًا بعودتك",
+    "logout": "تم تسجيل الخروج",
+    "wishlistAdded": "تمت الإضافة إلى المفضلة",
+    "wishlistRemoved": "تمت الإزالة من المفضلة"
+  },
+  "pay": {
+    "title": "الدفع بالبطاقة",
+    "demoNotice": "صفحة دفع تجريبية: يتم التحقق من البطاقة ولا يُخصم أي مبلغ.",
+    "nameOnCard": "الاسم على البطاقة",
+    "cardNumber": "رقم البطاقة",
+    "expiry": "تاريخ الانتهاء",
+    "cvc": "رمز الأمان",
+    "payNow": "ادفع {total}",
+    "processing": "جارٍ التنفيذ…",
+    "failed": "فشل الدفع",
+    "securityNote": "تُتحقق بيانات البطاقة على الخادم ولا تُخزَّن. لا يُحفظ سوى نوع البطاقة وآخر أربعة أرقام.",
+    "sentTo": "سيصلك إيصال على {email}."
+  },
+  "orders": {
+    "title": "طلباتي",
+    "subtitle": "الطلبات محفوظة في هذا المتصفح فقط، لأن هذا الإصدار لا يحتوي على قاعدة بيانات.",
+    "emptyTitle": "لا توجد طلبات بعد",
+    "emptyBody": "بعد إتمام أي طلب سيظهر هنا مع تفاصيله وحالة الدفع.",
+    "startShopping": "ابدأ التسوق",
+    "statusPaid": "مدفوع",
+    "statusAwaiting": "بانتظار الدفع",
+    "viewOrders": "عرض طلباتي",
+    "method": {
+      "card": "بطاقة",
+      "bank": "تحويل بنكي",
+      "cod": "الدفع عند الاستلام"
+    }
+  }
+}
