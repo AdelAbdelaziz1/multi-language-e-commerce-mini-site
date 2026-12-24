@@ -11,14 +11,12 @@ export type VariantsState = {
 
 /** Reads the variant API for one product, client-side only. */
 export function useVariants(productId: string): VariantsState {
-  // Stored with the request it belongs to, so a stale product's colours never show.
   const [result, setResult] = useState<{ key: string; catalog: VariantCatalog | null } | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   const reload = useCallback(() => setAttempt((value) => value + 1), []);
 
   useEffect(() => {
-    // The quick-view host mounts with no product selected, so skip the empty id.
     if (!productId) return;
 
     const controller = new AbortController();
