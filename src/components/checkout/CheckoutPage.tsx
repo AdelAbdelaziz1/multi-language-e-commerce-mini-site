@@ -84,7 +84,6 @@ export function CheckoutPage({ paymentMode }: { paymentMode: PaymentMode }) {
       const raw = localStorage.getItem(SAVED_KEY);
       if (raw) reset({ ...EMPTY, ...(JSON.parse(raw) as Partial<Shipping>) });
     } catch {
-      /* ignore a broken saved value */
     }
   }, [reset]);
 
@@ -111,7 +110,6 @@ export function CheckoutPage({ paymentMode }: { paymentMode: PaymentMode }) {
   };
 
   const placeOrder = () => {
-    // The shipping form is hidden on step 2, so validate again before sending.
     const parsed = shippingSchema.safeParse(getValues());
     if (!parsed.success) {
       setStep(1);
@@ -125,12 +123,10 @@ export function CheckoutPage({ paymentMode }: { paymentMode: PaymentMode }) {
         localStorage.removeItem(SAVED_KEY);
       }
     } catch {
-      /* storage can be unavailable; the order still goes through */
     }
 
     setBanner(null);
     startTransition(async () => {
-      // The server re-prices everything; this only says what the shopper wants.
       const result = await startCheckout({
         locale,
         method: payment,
