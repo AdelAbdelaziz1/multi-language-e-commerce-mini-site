@@ -26,27 +26,21 @@ export type ConfirmationView = {
   lines: { title: string; qty: number; price: number; variant?: string }[];
 };
 
-/**
- * Shown once the payment is settled. It clears the cart and writes the order to
- * the browser's history here, not on the server, so the confirmation is the only
- * place that can do it and it happens exactly once per reference.
- */
+/** Clears the cart and writes the order to the browser history, once per reference. */
 export function OrderConfirmation({ view }: { view: ConfirmationView }) {
   const t = useTranslations('checkout');
   const tOrders = useTranslations('orders');
   const locale = useLocale();
   const dispatch = useAppDispatch();
   const saved = useRef(false);
-  // Wait for the store to finish reading its saved state, otherwise the clear
-  // would be overwritten by the hydration that runs just after it.
+  // Wait for the store to finish reading its saved state, or the clear gets overwritten.
   const hydrated = useHydrated();
 
   useEffect(() => {
     if (!hydrated || saved.current) return;
     saved.current = true;
 
-    // A reload or the Back button shows this page again; only the first visit
-    // for an order may empty the cart, or a newer cart would be lost.
+    // A reload or Back shows this page again; only the first visit may empty the cart.
     let alreadyCleared = false;
     try {
       alreadyCleared = window.localStorage.getItem(CLEARED_KEY) === view.reference;
