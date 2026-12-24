@@ -1,7 +1,7 @@
 import type { PaymentMethod } from '@/lib/payments/types';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 
-/** Order history in localStorage: written once from the confirmation page, read after mount. */
+/** Order history in localStorage. */
 
 export type StoredOrderItem = {
   productId: string;
@@ -25,12 +25,11 @@ export type StoredOrder = {
 };
 
 const KEY = STORAGE_KEYS.orders;
-/** Keep the payload small: twenty orders is a few kilobytes. */
 const LIMIT = 20;
 
 const METHODS: PaymentMethod[] = ['card', 'bank', 'cod'];
 
-/** Stored data is untrusted: drop anything that would break a render. */
+/** Drops stored entries that would break a render. */
 function isOrder(value: unknown): value is StoredOrder {
   if (!value || typeof value !== 'object') return false;
   const order = value as Partial<StoredOrder>;
@@ -65,7 +64,6 @@ export function saveOrder(order: StoredOrder): void {
     const others = readOrders().filter((entry) => entry.id !== order.id);
     window.localStorage.setItem(KEY, JSON.stringify([order, ...others].slice(0, LIMIT)));
   } catch {
-    /* storage can be full or blocked; the confirmation still shows */
   }
 }
 
@@ -74,6 +72,5 @@ export function clearOrders(): void {
   try {
     window.localStorage.removeItem(KEY);
   } catch {
-    /* ignore */
   }
 }
