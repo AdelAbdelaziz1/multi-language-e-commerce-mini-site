@@ -2,8 +2,8 @@
 
 A bilingual (English / Arabic) e-commerce storefront built with the Next.js App Router, TypeScript and Tailwind CSS, using [FakeStoreAPI](https://fakestoreapi.com/) for product data.
 
-- **Live demo:** _(add your Vercel URL here)_
-- **Repository:** _(add your GitHub URL here)_
+- **Live demo:** https://multi-language-e-commerce-mini-site.vercel.app/en
+- **Repository:** https://github.com/AdelAbdelaziz1/multi-language-e-commerce-mini-site
 
 ---
 
