@@ -24,7 +24,6 @@ function everySecond(onChange: () => void) {
 export function Countdown({ endDate }: { endDate: string }) {
   const t = useTranslations('flashSales');
   const end = new Date(endDate).getTime();
-  // Whole seconds left; null on the server, which has no live clock to show.
   const left = useSyncExternalStore(
     everySecond,
     () => Math.max(0, Math.floor((end - Date.now()) / 1000)),
@@ -32,7 +31,6 @@ export function Countdown({ endDate }: { endDate: string }) {
   );
   const parts: Parts | null = left === null ? null : split(left * 1000);
 
-  // The end date is fixed so server and client agree; it eventually passes, so say so instead of showing zeroes.
   const ended =
     parts !== null &&
     parts.days === ZERO.days &&
