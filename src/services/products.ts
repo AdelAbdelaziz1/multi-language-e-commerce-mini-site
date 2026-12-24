@@ -4,7 +4,7 @@ import { PRODUCT_DESCRIPTIONS_AR, PRODUCT_NAMES_AR } from '@/lib/localize';
 import { getJson, API } from '@/services/http';
 import { CATALOG_SNAPSHOT } from '@/lib/catalog-snapshot';
 
-/** FakeStoreAPI has no discount field, so the flash-sale saving is derived. */
+/** Derives the flash-sale saving. */
 const DISCOUNT = 1.35;
 
 function toProduct(api: ApiProduct): Product {
@@ -19,12 +19,11 @@ function toProduct(api: ApiProduct): Product {
     reviews: api.rating?.count ?? 0,
     category: api.category,
     description: api.description,
-    // The Arabic overlay is keyed by FakeStoreAPI id, so it only applies to those products.
     descriptionAr: PRODUCT_DESCRIPTIONS_AR[api.id],
   };
 }
 
-/** Cached for the lifetime of the server process so pages don't refetch the same list. */
+/** Catalogue cached for the lifetime of the server process. */
 let cache: { at: number; products: Product[] } | null = null;
 const CACHE_MS = 5 * 60 * 1000;
 
@@ -35,7 +34,6 @@ async function loadAll(): Promise<Product[]> {
   try {
     source = await getJson<ApiProduct[]>(`${API.base}/products`);
   } catch (primaryError) {
-    // Same catalogue, same ids, no network.
     console.warn('[api] fakestoreapi unavailable, serving the bundled catalogue:', (primaryError as Error).message);
     source = CATALOG_SNAPSHOT;
   }
@@ -55,7 +53,6 @@ export async function getProduct(id: string): Promise<Product | null> {
   const cached = products.find((product) => product.id === id);
   if (cached) return cached;
 
-  // The list can be shorter than the catalogue, so ask for the product directly first.
   if (!/^\d+$/.test(id)) return null;
   try {
     return toProduct(await getJson<ApiProduct>(`${API.base}/products/${id}`));
@@ -72,7 +69,7 @@ export async function getProductsByCategory(slug: string): Promise<Product[]> {
   return products.filter((product) => product.category === category.apiName);
 }
 
-/** There is no sales field in the API, so review count stands in for popularity. */
+/** Review count stands in for popularity. */
 export async function getBestSellingProducts(limit = 4): Promise<Product[]> {
   const products = await getProducts();
   return [...products]
@@ -87,7 +84,7 @@ export async function getFlashSaleProducts(limit = 8): Promise<Product[]> {
   return [...products].sort((a, b) => b.rating - a.rating).slice(0, limit);
 }
 
-/** The Explore grid shows undiscounted products, so no old price is derived. */
+/** Explore grid products, no old price. */
 export async function getExploreProducts(limit = 16): Promise<Product[]> {
   const products = await getProducts(limit);
   return products.map((product, index) => ({
