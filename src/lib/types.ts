@@ -1,5 +1,5 @@
 export type CartLine = {
-  /** Product id plus the picked variant, so two colours are two lines. */
+  /** Product id plus the picked variant. */
   key: string;
   id: string;
   title: string;
