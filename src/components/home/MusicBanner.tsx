@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-/** Fixed so the server and the client count down to the same instant. */
+/** Music banner end date. */
 const ENDS_AT = '2026-12-31T23:59:59.000Z';
 
 const pad = (value: number) => String(value).padStart(2, '0');
