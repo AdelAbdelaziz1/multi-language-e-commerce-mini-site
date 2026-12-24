@@ -16,7 +16,6 @@ const icon = (children: ReactNode, mirror = false) => (
   </svg>
 );
 
-/* The truck faces the reading direction, so it mirrors in Arabic; the other two are symmetric. */
 const SERVICES = [
   {
     key: 'delivery',
