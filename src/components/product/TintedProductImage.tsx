@@ -17,11 +17,7 @@ type Props = {
   className?: string;
 };
 
-/**
- * One product photo, optionally recoloured for the selected colour variant.
- * The transform is an inline SVG filter so it only touches the image pixels and
- * leaves the panel behind it alone.
- */
+/** One product photo, optionally recoloured with an inline SVG filter. */
 export function TintedProductImage({
   src,
   alt,
