@@ -59,9 +59,7 @@ export function FlashSalesCarousel({
     const el = trackRef.current;
     if (!drag.current.active || !el) return;
     const dx = event.clientX - drag.current.startX;
-    // Capturing on pointerdown retargets the click to the track, so the cards'
-    // links and buttons never fire. Wait until the pointer has really moved,
-    // then capture for the rest of the drag.
+    // Capturing on pointerdown would retarget the click to the track, so capture only once the pointer has moved.
     if (!drag.current.captured) {
       if (Math.abs(dx) <= DRAG_THRESHOLD) return;
       drag.current.captured = true;

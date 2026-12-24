@@ -30,13 +30,7 @@ export type BuildResult =
 const MAX_LINES = 20;
 const MAX_QTY = 99;
 
-/**
- * The server's own view of the cart.
- *
- * Prices, titles and variants are resolved here from the catalogue, never taken
- * from the browser: the client only says which product, which variant and how
- * many. Anything stale or invented in the payload is replaced or rejected.
- */
+/** The server's own view of the cart: prices and variants resolved here, never from the browser. */
 export async function buildDraft(input: CheckoutInput): Promise<BuildResult> {
   const shipping = shippingSchema.safeParse(input.shipping);
   if (!shipping.success) {

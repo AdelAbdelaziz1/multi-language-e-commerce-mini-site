@@ -32,8 +32,7 @@ export function Countdown({ endDate }: { endDate: string }) {
   );
   const parts: Parts | null = left === null ? null : split(left * 1000);
 
-  // The sale end date is fixed so the server and the client agree on it, which
-  // means it eventually passes. Show that plainly instead of a row of zeroes.
+  // The end date is fixed so server and client agree; it eventually passes, so say so instead of showing zeroes.
   const ended =
     parts !== null &&
     parts.days === ZERO.days &&

@@ -2,15 +2,7 @@ import 'server-only';
 import { getProduct } from '@/services/products';
 import type { VariantCatalog, VariantColor, VariantSize } from '@/lib/variants';
 
-/**
- * The variant catalogue.
- *
- * FakeStoreAPI has no colour or size data, so this module owns the demo
- * inventory and is the single source of truth for it: the public route
- * (`/api/products/[id]/variants`), the product page and the checkout validation
- * all read from here. Pointing the store at a real inventory service means
- * replacing this file, not the components.
- */
+/** The demo variant inventory. The route, the product page and checkout all read from here. */
 
 type Palette = { id: string; hex: string; name: string; nameAr: string };
 
@@ -71,8 +63,7 @@ function colorsFor(productId: string, category: string): VariantColor[] {
       hex: entry.hex,
       name: entry.name,
       nameAr: entry.nameAr,
-      // No per-colour photo exists upstream. A real catalogue can return one here
-      // and the pickers swap the image instead of tinting it.
+      // No per-colour photo upstream; a real catalogue can return one here.
       image: null,
       inStock: index === 0 || (seed + index) % 7 !== 0,
     };

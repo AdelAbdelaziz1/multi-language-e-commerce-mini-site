@@ -1,8 +1,4 @@
-/**
- * Variants are served by the store's own API (`/api/products/[id]/variants`)
- * because FakeStoreAPI has no colour or size data. Everything here is shared by
- * the route handler, the checkout validation and the pickers.
- */
+/** Variants come from the store's own API; FakeStoreAPI has no colour or size data. */
 
 export type VariantColor = {
   id: string;

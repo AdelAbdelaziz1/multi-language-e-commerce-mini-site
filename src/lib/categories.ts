@@ -15,11 +15,7 @@ export function getApiCategory(slug: string): ApiCategory | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
-/**
- * The sidebar from the Figma file. It lists nine departments, more than the API
- * carries, so the five without products render an empty state on their page
- * rather than a 404. Only the first two show the sub-menu chevron, as designed.
- */
+/** The Figma sidebar. Five departments have no products, so they render an empty state, not a 404. */
 export type SidebarLink = {
   slug: string;
   labelKey: string;

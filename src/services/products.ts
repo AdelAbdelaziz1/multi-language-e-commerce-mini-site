@@ -19,8 +19,7 @@ function toProduct(api: ApiProduct): Product {
     reviews: api.rating?.count ?? 0,
     category: api.category,
     description: api.description,
-    // The Arabic overlay is keyed by FakeStoreAPI id, so it only applies to
-    // products that came from FakeStoreAPI.
+    // The Arabic overlay is keyed by FakeStoreAPI id, so it only applies to those products.
     descriptionAr: PRODUCT_DESCRIPTIONS_AR[api.id],
   };
 }
@@ -36,8 +35,7 @@ async function loadAll(): Promise<Product[]> {
   try {
     source = await getJson<ApiProduct[]>(`${API.base}/products`);
   } catch (primaryError) {
-    // Same catalogue, same ids, no network. Swapping in an unrelated catalogue
-    // here would silently re-point every product id.
+    // Same catalogue, same ids, no network.
     console.warn('[api] fakestoreapi unavailable, serving the bundled catalogue:', (primaryError as Error).message);
     source = CATALOG_SNAPSHOT;
   }
@@ -57,8 +55,7 @@ export async function getProduct(id: string): Promise<Product | null> {
   const cached = products.find((product) => product.id === id);
   if (cached) return cached;
 
-  // The list may be shorter than the catalogue (or cached from another moment),
-  // so ask for this one product directly before calling it missing.
+  // The list can be shorter than the catalogue, so ask for the product directly first.
   if (!/^\d+$/.test(id)) return null;
   try {
     return toProduct(await getJson<ApiProduct>(`${API.base}/products/${id}`));
@@ -90,11 +87,7 @@ export async function getFlashSaleProducts(limit = 8): Promise<Product[]> {
   return [...products].sort((a, b) => b.rating - a.rating).slice(0, limit);
 }
 
-/**
- * The "Explore" grid shows undiscounted products, so no old price is derived.
- * `isNew` is a demo flag: the API has no such field yet. Colours and sizes are
- * not derived here at all — they come from the variant API.
- */
+/** The Explore grid shows undiscounted products, so no old price is derived. */
 export async function getExploreProducts(limit = 16): Promise<Product[]> {
   const products = await getProducts(limit);
   return products.map((product, index) => ({

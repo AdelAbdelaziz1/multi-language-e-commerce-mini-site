@@ -1,9 +1,4 @@
-/**
- * Every `localStorage` key in one place. The cart/wishlist store, the order
- * history, the saved billing form and the account form each read and write the
- * same string from more than one file, so a rename has to change one constant
- * rather than every copy of the literal.
- */
+/** Every localStorage key in one place. */
 export const STORAGE_KEYS = {
   /** Redux cart + wishlist snapshot (see store/StoreProvider). */
   store: 'mini-store:v1',

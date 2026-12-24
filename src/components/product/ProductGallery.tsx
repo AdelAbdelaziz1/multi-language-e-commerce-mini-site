@@ -14,10 +14,7 @@ type Props = {
 /** The photo sits inside the frame with 27px of breathing room, as in the design. */
 const BASE_IMAGE = 'object-contain';
 
-/**
- * The catalogue only carries one photo per product, so the design's thumbnail
- * column is filled with detail crops of that photo instead of invented views.
- */
+/** One photo upstream, so the thumbnails are detail crops of it. */
 const DETAIL_VIEWS = [
   { key: 'front', className: BASE_IMAGE },
   { key: 'detail-1', className: `${BASE_IMAGE} origin-[32%_28%] scale-[1.7]` },

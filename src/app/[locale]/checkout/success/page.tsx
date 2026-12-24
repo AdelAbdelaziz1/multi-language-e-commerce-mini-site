@@ -35,8 +35,7 @@ export default async function CheckoutSuccessRoute({ params, searchParams }: Pro
   setRequestLocale(locale);
   const t = await getTranslations('checkout');
 
-  // Stripe sends the shopper back with the session id: Stripe itself is the
-  // source of truth for whether that session was paid.
+  // Stripe is the source of truth for whether that session was paid.
   if (sessionId && stripeEnabled) {
     let session: Awaited<ReturnType<typeof readStripeSession>> | null = null;
     try {

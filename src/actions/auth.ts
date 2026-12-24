@@ -7,7 +7,7 @@ import { fieldErrors, loginSchema, signupSchema } from '@/lib/schemas';
 
 const routes = { home: '/', login: '/login', signup: '/signup' } as const;
 
-/** Error keys are translated in the form, so the action stays locale-free. */
+/** Error keys, translated in the form. */
 export type FormState = {
   error?: 'invalidCredentials' | 'server' | 'unknown';
   fieldErrors?: Partial<Record<'name' | 'username' | 'contact' | 'password', string>>;
@@ -20,13 +20,13 @@ export async function logoutAction() {
   await clearSession();
 }
 
-/** Blocks open redirects: only internal paths are accepted. */
+/** Blocks open redirects: internal paths only. */
 function safeNext(value: FormDataEntryValue | null) {
   const v = typeof value === 'string' ? value : '';
   return /^\/(?![\/\\])/.test(v) ? v : routes.home;
 }
 
-/** Prefixes a route with the locale the form was rendered in. */
+/** Adds the form's locale to a path. */
 function withLocale(locale: FormDataEntryValue | null, path: string) {
   const l = locale === 'ar' ? 'ar' : 'en';
   return `/${l}${path}`;
@@ -53,7 +53,7 @@ export async function loginAction(_: FormState, formData: FormData): Promise<For
 
   await setSession(username, token);
 
-  // Must stay outside the try/catch: redirect throws by design.
+  // Outside the try/catch: redirect throws by design.
   const target = withLocale(formData.get('locale'), safeNext(formData.get('next')));
   redirect(`${target}${target.includes('?') ? '&' : '?'}toast=login`);
 }

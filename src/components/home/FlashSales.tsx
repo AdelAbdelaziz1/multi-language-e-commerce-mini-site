@@ -2,11 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { getFlashSaleProducts } from '@/services/products';
 import { FlashSalesCarousel } from './FlashSalesCarousel';
 
-/**
- * The server picks the end date and passes it down, so the server and the client
- * count down to the same instant. It is derived rather than hard-coded so a demo
- * build always has a live sale; the countdown shows an "ended" line once it passes.
- */
+/** The end date comes from the server so both sides count down to the same instant. */
 const SALE_ENDS_AT = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
 
 export async function FlashSales() {

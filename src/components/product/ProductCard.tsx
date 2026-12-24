@@ -72,8 +72,7 @@ export function ProductCard({
 
   return (
     <article className={`group relative flex h-full flex-col ${className}`}>
-      {/* Covers the whole card so a click anywhere opens the product. The image and
-          title links stay for keyboard and screen readers; the buttons sit above it. */}
+      {/* Covers the whole card, so a click anywhere opens the product. */}
       <Link
         href={`/product/${product.id}`}
         aria-hidden="true"
@@ -93,7 +92,6 @@ export function ProductCard({
           </span>
         )}
 
-        {/* Design frame 568: 34px circles, 8px apart, 12px from the top-right corner. */}
         <div className="absolute end-3 top-3 z-10 flex flex-col gap-2">
           <button
             type="button"

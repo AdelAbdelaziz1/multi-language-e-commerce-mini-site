@@ -1,9 +1,4 @@
-/**
- * Refreshes src/lib/catalog-snapshot.ts from FakeStoreAPI.
- *
- * The snapshot is the catalogue the site serves when the API is unreachable, so
- * it must stay in the same id space as the live API. Run: npm run catalog:snapshot
- */
+// Refreshes src/lib/catalog-snapshot.ts from FakeStoreAPI. Run: npm run catalog:snapshot
 import { writeFile } from 'node:fs/promises';
 
 const RES = await fetch('https://fakestoreapi.com/products', { headers: { Accept: 'application/json' } });
@@ -24,15 +19,6 @@ const products = api
 
 const out = `import type { ApiProduct } from '@/lib/products';
 
-/**
- * The catalogue as it was captured from FakeStoreAPI.
- *
- * The site used to fall back to a second, unrelated catalogue (DummyJSON) when
- * the primary API was unreachable. That silently re-pointed every product id:
- * DummyJSON's id 11 is a different item from FakeStoreAPI's id 11, so a card
- * rendered from one source opened the other source's product. Serving this
- * snapshot instead keeps one catalogue and one id space, online or offline.
- */
 export const CATALOG_SNAPSHOT: ApiProduct[] = ${JSON.stringify(products, null, 2)};
 `;
 

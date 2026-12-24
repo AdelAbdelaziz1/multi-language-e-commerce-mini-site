@@ -1,11 +1,7 @@
 import type { PaymentMethod } from '@/lib/payments/types';
 import { STORAGE_KEYS } from '@/lib/storage-keys';
 
-/**
- * Order history lives in the browser, on purpose: this build has no database.
- * It is written once, from the confirmation page, after the payment is settled,
- * and read only after mount so nothing about it runs during render.
- */
+/** Order history in localStorage: written once from the confirmation page, read after mount. */
 
 export type StoredOrderItem = {
   productId: string;
@@ -34,11 +30,7 @@ const LIMIT = 20;
 
 const METHODS: PaymentMethod[] = ['card', 'bank', 'cod'];
 
-/**
- * Stored data is untrusted: it can come from an older build or be edited by
- * hand. Anything that would break a render (an unknown method has no label, an
- * unparseable date throws) is dropped here instead of on the page.
- */
+/** Stored data is untrusted: drop anything that would break a render. */
 function isOrder(value: unknown): value is StoredOrder {
   if (!value || typeof value !== 'object') return false;
   const order = value as Partial<StoredOrder>;

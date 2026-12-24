@@ -1,7 +1,4 @@
-/**
- * Shared HTTP client for every service.
- * One place for the base URL, timeouts, caching and error shape.
- */
+/** Shared HTTP client: base URL, timeouts, caching and error shape in one place. */
 
 const TIMEOUT_MS = 8000;
 const REVALIDATE_SECONDS = 3600;
