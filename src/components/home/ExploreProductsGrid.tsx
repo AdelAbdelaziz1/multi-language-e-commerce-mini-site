@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import type { Product } from '@/lib/products';
 import { ProductCard } from '@/components/product/ProductCard';
 
-/** 12 divides evenly into 2, 3 and 4 columns, so no page leaves a ragged last row. */
+/** Page size for the explore grid. */
 const PAGE_SIZE = 12;
 
 const arrow =
@@ -32,7 +32,6 @@ export function ExploreProductsGrid({
     (next: number) => {
       setPage(next);
 
-      // The arrows sit above the grid, so bring the section back into view after scrolling.
       const section = sectionRef.current;
       if (section && section.getBoundingClientRect().top < 0) {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
