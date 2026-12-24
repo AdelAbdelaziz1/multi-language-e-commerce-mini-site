@@ -30,7 +30,7 @@ export type BuildResult =
 const MAX_LINES = 20;
 const MAX_QTY = 99;
 
-/** The server's own view of the cart: prices and variants resolved here, never from the browser. */
+/** The server's own view of the cart. */
 export async function buildDraft(input: CheckoutInput): Promise<BuildResult> {
   const shipping = shippingSchema.safeParse(input.shipping);
   if (!shipping.success) {
