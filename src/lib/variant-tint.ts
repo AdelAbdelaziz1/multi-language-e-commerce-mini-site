@@ -1,13 +1,4 @@
-/**
- * FakeStoreAPI returns one photo per product, so a colour choice cannot swap in
- * a real photo. Until the catalogue has per-colour images, the base photo is
- * recoloured: it is desaturated and re-mapped through a three-stop ramp built
- * from the swatch colour, which keeps the studio's white background white and
- * the product's shading intact.
- *
- * A variant that *does* carry an `image` skips the transform, so a catalogue
- * with real per-colour photos flows through with no change to the components.
- */
+/** FakeStoreAPI returns one photo per product, so a colour choice recolours it with an SVG filter. */
 
 export type TintRamp = { r: number[]; g: number[]; b: number[] };
 
@@ -35,9 +26,6 @@ export function tintRamp(hex: string | null | undefined): TintRamp | null {
   if (!hex) return null;
   const rgb = toRgb(hex);
   if (!rgb) return null;
-  // Three stops: shadows, mid-tones, highlights. The mid stop carries the colour,
-  // which is what makes the change read on a pale product photo; the highlight
-  // stop stays white so the studio background does not turn into a coloured panel.
   const stops = rgb.map((channel) => {
     const value = channel / 255;
     return [Math.round(value * 0.15 * 100) / 100, Math.round(value * 0.85 * 100) / 100, 1];
