@@ -7,7 +7,7 @@ import { money } from '@/lib/pricing';
 import { readOrders, type StoredOrder } from '@/lib/orders';
 import { useHydrated } from '@/hooks/useHydrated';
 
-/** Order history from localStorage, read after mount so nothing of it is in the HTML. */
+/** Order history from localStorage. */
 export function OrdersPage() {
   const t = useTranslations('orders');
   const locale = useLocale();

@@ -8,7 +8,6 @@ export type InfoKey =
 
 export async function infoMetadata(locale: string, page: InfoKey) {
   const t = await getTranslations({ locale, namespace: 'info' });
-  // Placeholder content stays out of search results until the real text is written.
   return pageMetadata({
     locale,
     path: `/${page}`,

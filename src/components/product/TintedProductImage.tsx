@@ -7,7 +7,7 @@ import { tintRamp } from '@/lib/variant-tint';
 type Props = {
   src: string;
   alt: string;
-  /** Swatch colour to apply. Ignored when the variant has its own photo. */
+  /** Swatch colour to apply. */
   tintHex?: string | null;
   sizes: string;
   priority?: boolean;

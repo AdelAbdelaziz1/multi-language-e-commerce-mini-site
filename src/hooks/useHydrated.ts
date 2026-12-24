@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 
 const subscribe = () => () => {};
 
-/** True only after hydration; persisted stores must not render before it. */
+/** True once the client has hydrated. */
 export function useHydrated(): boolean {
   return useSyncExternalStore(
     subscribe,

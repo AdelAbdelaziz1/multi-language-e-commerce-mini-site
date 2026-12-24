@@ -1,4 +1,4 @@
-/** Shared pricing rules for the cart and the checkout, so both show the same numbers. */
+/** Shared pricing rules for the cart and the checkout. */
 
 export const FREE_SHIPPING_FROM = 140;
 export const SHIPPING_FEE = 15;

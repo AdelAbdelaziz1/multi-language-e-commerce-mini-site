@@ -48,7 +48,6 @@ export default async function ProductRoute({ params }: { params: Promise<Params>
   const categoryPath = labelKey ? `/category/${labelKey}` : '/products';
   const url = absoluteUrl(locale, `/product/${id}`);
 
-  // No aggregateRating: the fallback source estimates review counts.
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',

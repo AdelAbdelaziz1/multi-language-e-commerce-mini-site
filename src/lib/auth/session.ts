@@ -7,7 +7,7 @@ export const TOKEN_COOKIE = 'token';
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 export type Session = {
-  /** Display name only, never the token. Safe to render. */
+  /** Display name only. */
   user: string;
   token: string;
 };

@@ -21,7 +21,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (saved.wishlist) store.dispatch(wishlistHydrated(saved.wishlist as never));
       }
     } catch {
-      /* ignore corrupt storage */
     }
 
     const unsubscribe = store.subscribe(() => {
@@ -29,7 +28,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, wishlist }));
       } catch {
-        /* ignore quota errors */
       }
     });
 

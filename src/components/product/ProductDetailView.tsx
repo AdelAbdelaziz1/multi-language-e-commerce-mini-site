@@ -9,7 +9,7 @@ import type { ProductDetail } from '@/services/products';
 import { ProductGallery } from './ProductGallery';
 import { ProductInfo } from './ProductInfo';
 
-/** Owns the picked variant so the gallery and the pickers stay in sync. */
+/** Owns the picked variant for the gallery and the pickers. */
 export function ProductDetailView({
   product,
   children,

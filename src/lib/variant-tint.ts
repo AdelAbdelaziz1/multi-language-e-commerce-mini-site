@@ -1,4 +1,4 @@
-/** FakeStoreAPI returns one photo per product, so a colour choice recolours it with an SVG filter. */
+/** Recolours the product photo with an inline SVG filter. */
 
 export type TintRamp = { r: number[]; g: number[]; b: number[] };
 

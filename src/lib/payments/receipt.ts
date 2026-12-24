@@ -14,7 +14,6 @@ function secret() {
   const value = process.env.PAYMENT_SESSION_SECRET;
   if (value) return value;
   if (process.env.NODE_ENV === 'production') {
-    // The demo key is in the source, so a per-process key is used instead; a payment in progress is lost on restart.
     if (!ephemeralSecret) {
       ephemeralSecret = randomBytes(32).toString('base64url');
       console.warn(
@@ -63,7 +62,6 @@ const cookieOptions = {
   maxAge: MAX_AGE,
 };
 
-/* Browsers drop cookies over ~4KB, so the signed value is split into numbered chunks. */
 const CHUNK = 3500;
 const MAX_CHUNKS = 4;
 

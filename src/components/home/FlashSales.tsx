@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { getFlashSaleProducts } from '@/services/products';
 import { FlashSalesCarousel } from './FlashSalesCarousel';
 
-/** The end date comes from the server so both sides count down to the same instant. */
+/** Flash-sale end date, three days out. */
 const SALE_ENDS_AT = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
 
 export async function FlashSales() {

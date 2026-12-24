@@ -5,7 +5,7 @@ const REVALIDATE_SECONDS = 3600;
 
 export const API = {
   base: 'https://fakestoreapi.com',
-  /** Second source, used only when the primary is unreachable (it rate-limits / challenges servers). */
+  /** Fallback source. */
   fallback: 'https://dummyjson.com',
 } as const;
 

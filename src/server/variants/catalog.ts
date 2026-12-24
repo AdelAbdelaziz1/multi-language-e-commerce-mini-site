@@ -2,7 +2,7 @@ import 'server-only';
 import { getProduct } from '@/services/products';
 import type { VariantCatalog, VariantColor, VariantSize } from '@/lib/variants';
 
-/** The demo variant inventory. The route, the product page and checkout all read from here. */
+/** The demo variant inventory. */
 
 type Palette = { id: string; hex: string; name: string; nameAr: string };
 
@@ -63,7 +63,6 @@ function colorsFor(productId: string, category: string): VariantColor[] {
       hex: entry.hex,
       name: entry.name,
       nameAr: entry.nameAr,
-      // No per-colour photo upstream; a real catalogue can return one here.
       image: null,
       inStock: index === 0 || (seed + index) % 7 !== 0,
     };

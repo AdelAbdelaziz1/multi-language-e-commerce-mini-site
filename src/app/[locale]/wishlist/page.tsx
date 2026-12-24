@@ -18,7 +18,6 @@ export default async function WishlistPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // The wishlist itself lives in the browser, so a failed fetch must not break the page.
   const [catalog, recommended] = await Promise.all([
     getProducts(40).catch((error) => {
       console.error('[wishlist] catalog failed:', error);

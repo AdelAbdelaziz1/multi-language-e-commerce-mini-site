@@ -2,7 +2,7 @@ import 'server-only';
 import { SITE_URL } from '@/lib/site';
 import type { OrderDraft } from './types';
 
-/** Stripe Checkout over REST: create a session, read it back. No SDK, test mode only. */
+/** Stripe Checkout over the REST API. */
 
 const API = 'https://api.stripe.com/v1';
 
@@ -103,7 +103,7 @@ export type StripeSessionResult = {
   items: { name: string; qty: number; amount: number }[];
 };
 
-/** Reads a session back. Stripe is the source of truth for whether it was paid. */
+/** Reads a Stripe session back. */
 export async function readStripeSession(sessionId: string): Promise<StripeSessionResult> {
   const session = await call<{
     payment_status: string;

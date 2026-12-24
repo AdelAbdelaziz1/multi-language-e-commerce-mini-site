@@ -53,7 +53,6 @@ export async function loginAction(_: FormState, formData: FormData): Promise<For
 
   await setSession(username, token);
 
-  // Outside the try/catch: redirect throws by design.
   const target = withLocale(formData.get('locale'), safeNext(formData.get('next')));
   redirect(`${target}${target.includes('?') ? '&' : '?'}toast=login`);
 }

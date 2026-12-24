@@ -25,7 +25,7 @@ async function Related({ product }: { product: Product }) {
   return <RelatedItems products={related} />;
 }
 
-/** Streams the related row in, so the product itself paints without waiting for it. */
+/** Related products row, streamed inside Suspense. */
 export function RelatedItemsSection({ product }: { product: Product }) {
   return (
     <Suspense fallback={<RelatedSkeleton />}>

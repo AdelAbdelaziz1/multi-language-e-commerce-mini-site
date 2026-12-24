@@ -50,7 +50,6 @@ export function HeroCarousel() {
   }, [paused, reducedMotion, count]);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    // Arrow keys follow the reading direction: in RTL, Right goes back.
     if (event.key === 'ArrowRight') goTo(index + (isRtl ? -1 : 1));
     if (event.key === 'ArrowLeft') goTo(index + (isRtl ? 1 : -1));
   };
@@ -64,7 +63,6 @@ export function HeroCarousel() {
     if (touchStartX.current !== null) {
       const dx = event.changedTouches[0].clientX - touchStartX.current;
       if (Math.abs(dx) > SWIPE_THRESHOLD) {
-        // Swiping left means "next" in LTR and "previous" in RTL.
         const step = dx < 0 ? 1 : -1;
         goTo(index + (isRtl ? -step : step));
       }

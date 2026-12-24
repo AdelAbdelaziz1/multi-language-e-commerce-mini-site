@@ -1,6 +1,6 @@
 import type { ApiProduct } from '@/lib/products';
 
-/** Catalogue snapshot served when FakeStoreAPI is unreachable. Same id space as the live API. */
+/** Catalogue snapshot used when FakeStoreAPI is unreachable. */
 export const CATALOG_SNAPSHOT: ApiProduct[] = [
   {
     "id": 1,

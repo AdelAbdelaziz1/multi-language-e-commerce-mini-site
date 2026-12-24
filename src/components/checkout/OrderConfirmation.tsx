@@ -33,20 +33,17 @@ export function OrderConfirmation({ view }: { view: ConfirmationView }) {
   const locale = useLocale();
   const dispatch = useAppDispatch();
   const saved = useRef(false);
-  // Wait for the store to finish reading its saved state, or the clear gets overwritten.
   const hydrated = useHydrated();
 
   useEffect(() => {
     if (!hydrated || saved.current) return;
     saved.current = true;
 
-    // A reload or Back shows this page again; only the first visit may empty the cart.
     let alreadyCleared = false;
     try {
       alreadyCleared = window.localStorage.getItem(CLEARED_KEY) === view.reference;
       window.localStorage.setItem(CLEARED_KEY, view.reference);
     } catch {
-      /* storage blocked: the cart is not persisted either */
     }
     if (alreadyCleared) return;
 

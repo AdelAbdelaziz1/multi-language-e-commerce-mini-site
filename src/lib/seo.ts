@@ -16,6 +16,5 @@ export async function staticMetadata(locale: string, page: SeoPage) {
     description: t(`${page}.description`),
     index: !PRIVATE.has(page),
   });
-  // The home title already carries the brand, so it skips the layout template.
   return page === 'home' ? { ...metadata, title: { absolute: t('home.title') } } : metadata;
 }

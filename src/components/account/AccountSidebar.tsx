@@ -59,7 +59,6 @@ export function AccountSidebar() {
             {group.titleKey && <h2 className="text-base font-medium text-black">{t(group.titleKey)}</h2>}
             <ul className="flex flex-col gap-2 ps-4">
               {group.items.map((item) => {
-                // Only My Profile has a page of its own today; the rest share this one.
                 const active =
                   item.href === '/wishlist' ? pathname === '/wishlist' : item.key === 'myProfile' && pathname === '/account';
                 return (

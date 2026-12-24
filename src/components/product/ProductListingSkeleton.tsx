@@ -1,6 +1,6 @@
 import { ProductGridSkeleton } from './ProductGridSkeleton';
 
-/** Mirrors ProductListing's shell so the swap in does not shift the layout. */
+/** Skeleton for the product listing. */
 export function ProductListingSkeleton() {
   return (
     <div aria-busy="true" className="mx-auto w-full max-w-[1170px] px-4 py-8 sm:px-6 sm:py-12 xl:px-0">

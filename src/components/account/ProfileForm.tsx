@@ -28,7 +28,6 @@ export function ProfileForm({
     formState: { errors },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
-    // Follows the saved profile once it has been read from storage.
     values: { ...profile, currentPassword: '', newPassword: '', confirmPassword: '' },
   });
   const message = Object.values(errors)[0]?.message;
@@ -43,7 +42,6 @@ export function ProfileForm({
     try {
       localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(next));
     } catch {
-      /* storage may be unavailable; the form still reflects the change */
     }
     onSaved(next);
     setStatus('saved');

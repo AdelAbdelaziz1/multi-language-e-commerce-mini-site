@@ -72,7 +72,7 @@ export function ProductCard({
 
   return (
     <article className={`group relative flex h-full flex-col ${className}`}>
-      {/* Covers the whole card, so a click anywhere opens the product. */}
+      {/* Opens the product from anywhere on the card. */}
       <Link
         href={`/product/${product.id}`}
         aria-hidden="true"
@@ -147,7 +147,6 @@ export function ProductCard({
           </Link>
         </h3>
 
-        {/* Pushed to the bottom so prices line up across a row with uneven names. */}
         <div className="mt-auto pt-1">
           <div className={inlineMeta ? 'flex flex-wrap items-center gap-x-2 gap-y-1' : ''}>
             <p className="flex items-center gap-3 text-base">
@@ -161,7 +160,6 @@ export function ProductCard({
             </div>
           </div>
 
-          {/* Reserved so cards with and without a "new" badge keep their prices aligned. */}
           <div className="mt-2 min-h-5" />
         </div>
       </div>

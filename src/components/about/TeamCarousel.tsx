@@ -32,7 +32,7 @@ function SocialIcon({ kind }: { kind: 'twitter' | 'instagram' | 'linkedin' }) {
   );
 }
 
-/** Rotates the roster so each slide shows a different order; repeats are fine. */
+/** Rotates the roster for each slide. */
 function slideMembers(members: TeamMember[], slide: number) {
   if (members.length === 0) return [];
   return Array.from({ length: Math.min(3, members.length) }, (_, i) => members[(slide + i) % members.length]);

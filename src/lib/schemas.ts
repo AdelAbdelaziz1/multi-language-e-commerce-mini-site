@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/* Messages are translation keys, so each form shows them in the active language. */
+/* Messages are translation keys. */
 const phone = z.string().trim().regex(/^\+?[0-9\s()-]{8,18}$/, 'errPhone');
 const email = z.string().trim().pipe(z.email('errEmail'));
 
@@ -45,7 +45,7 @@ export function fieldErrors(schema: z.ZodType, data: unknown): Record<string, st
 
 /* ---- Card form (demo payment page) ---------------------------------------- */
 
-/** Luhn check, so the demo form rejects a number that could never be a card. */
+/** Luhn check. */
 export function luhnValid(value: string) {
   let sum = 0;
   let double = false;

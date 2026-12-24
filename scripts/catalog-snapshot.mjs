@@ -1,4 +1,4 @@
-// Refreshes src/lib/catalog-snapshot.ts from FakeStoreAPI. Run: npm run catalog:snapshot
+// Refreshes src/lib/catalog-snapshot.ts from FakeStoreAPI.
 import { writeFile } from 'node:fs/promises';
 
 const RES = await fetch('https://fakestoreapi.com/products', { headers: { Accept: 'application/json' } });

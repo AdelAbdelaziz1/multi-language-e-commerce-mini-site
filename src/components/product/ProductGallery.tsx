@@ -7,14 +7,13 @@ import { TintedProductImage } from './TintedProductImage';
 type Props = {
   images: string[];
   title: string;
-  /** Colour the photo is recoloured to, until the API returns per-colour photos. */
+  /** Colour applied to the product photo. */
   tintHex?: string | null;
 };
 
-/** The photo sits inside the frame with 27px of breathing room, as in the design. */
 const BASE_IMAGE = 'object-contain';
 
-/** One photo upstream, so the thumbnails are detail crops of it. */
+/** Detail crops of the single product photo. */
 const DETAIL_VIEWS = [
   { key: 'front', className: BASE_IMAGE },
   { key: 'detail-1', className: `${BASE_IMAGE} origin-[32%_28%] scale-[1.7]` },

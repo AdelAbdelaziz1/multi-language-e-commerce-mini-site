@@ -4,7 +4,6 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 
 type Props = {
-  /** Hook it to a real endpoint; a rejected promise shows the error state. */
   onSubscribe?: (email: string) => Promise<void>;
 };
 
