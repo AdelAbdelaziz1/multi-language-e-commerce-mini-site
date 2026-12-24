@@ -2,13 +2,7 @@ import 'server-only';
 import { SITE_URL } from '@/lib/site';
 import type { OrderDraft } from './types';
 
-/**
- * Stripe Checkout over the REST API.
- *
- * No SDK: the store only needs two calls (create a session, read it back), and
- * a form-encoded fetch keeps the bundle and the dependency list unchanged.
- * Everything runs in test mode until a live key is configured.
- */
+/** Stripe Checkout over REST: create a session, read it back. No SDK, test mode only. */
 
 const API = 'https://api.stripe.com/v1';
 
