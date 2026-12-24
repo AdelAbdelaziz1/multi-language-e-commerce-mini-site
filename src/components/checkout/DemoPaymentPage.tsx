@@ -14,11 +14,7 @@ import type { OrderDraft } from '@/lib/payments/types';
 const inputCls =
   'h-[50px] w-full rounded bg-[#F5F5F5] px-4 text-base text-black transition focus:outline-none focus:ring-2 focus:ring-[#DB4444]/60';
 
-/**
- * The built-in demo provider's hosted card page. It is the fallback when no
- * Stripe key is configured: the amount comes from the server's signed draft, the
- * card is validated with the same schema on both sides, and nothing is charged.
- */
+/** The demo provider's card page: used when no Stripe key is set. Nothing is charged. */
 export function DemoPaymentPage({ draft }: { draft: OrderDraft }) {
   const t = useTranslations('pay');
   const tCheckout = useTranslations('checkout');
