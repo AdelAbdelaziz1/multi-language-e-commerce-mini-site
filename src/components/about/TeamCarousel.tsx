@@ -12,6 +12,14 @@ export type TeamMember = {
 
 const TOTAL = 15;
 const WIDE_QUERY = '(min-width: 1024px)';
+const MEDIUM_QUERY = '(min-width: 640px)';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function perSlideFor(width: number) {
+  if (width >= 1024) return 3;
+  if (width >= 640) return 2;
+  return 1;
+}
 
 function SocialIcon({ kind }: { kind: 'twitter' | 'instagram' | 'linkedin' }) {
   if (kind === 'twitter') {
@@ -37,14 +45,31 @@ export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'lt
   const [perSlide, setPerSlide] = useState(1);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
-    const query = window.matchMedia(WIDE_QUERY);
+    const wide = window.matchMedia(WIDE_QUERY);
+    const medium = window.matchMedia(MEDIUM_QUERY);
     const apply = () => {
-      setPerSlide(query.matches ? 3 : 1);
-      setIndex(0);
+      const next = perSlideFor(window.innerWidth);
+      setPerSlide((current) => {
+        if (current !== next) setIndex(0);
+        return next;
+      });
     };
+    apply();
+    wide.addEventListener('change', apply);
+    medium.addEventListener('change', apply);
+    return () => {
+      wide.removeEventListener('change', apply);
+      medium.removeEventListener('change', apply);
+    };
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION_QUERY);
+    const apply = () => setReduceMotion(query.matches);
     apply();
     query.addEventListener('change', apply);
     return () => query.removeEventListener('change', apply);
@@ -58,10 +83,10 @@ export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'lt
   );
 
   useEffect(() => {
-    if (paused || total < 2) return;
+    if (paused || reduceMotion || total < 2) return;
     const id = window.setInterval(() => setIndex((current) => (current + 1) % total), 6000);
     return () => window.clearInterval(id);
-  }, [paused, total]);
+  }, [paused, reduceMotion, total]);
 
   if (total === 0) return null;
 
@@ -109,7 +134,11 @@ export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'lt
             >
               <div
                 className={`mx-auto grid gap-8 lg:gap-[30px] ${
-                  perSlide === 3 ? 'max-w-[1170px] grid-cols-3' : 'max-w-[370px] grid-cols-1'
+                  perSlide === 3
+                    ? 'max-w-[1170px] grid-cols-3'
+                    : perSlide === 2
+                      ? 'max-w-[770px] grid-cols-2'
+                      : 'max-w-[370px] grid-cols-1'
                 }`}
               >
                 {Array.from({ length: perSlide }).map((_, position) => {
@@ -160,7 +189,7 @@ export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'lt
         </div>
       </div>
 
-      <div className="mt-10 flex items-center justify-center gap-3">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         {Array.from({ length: total }).map((_, dot) => (
           <button
             key={dot}
