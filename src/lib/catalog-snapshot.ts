@@ -1,14 +1,6 @@
 import type { ApiProduct } from '@/lib/products';
 
-/**
- * The catalogue as it was captured from FakeStoreAPI.
- *
- * The site used to fall back to a second, unrelated catalogue (DummyJSON) when
- * the primary API was unreachable. That silently re-pointed every product id:
- * DummyJSON's id 11 is a different item from FakeStoreAPI's id 11, so a card
- * rendered from one source opened the other source's product. Serving this
- * snapshot instead keeps one catalogue and one id space, online or offline.
- */
+/** Catalogue snapshot served when FakeStoreAPI is unreachable. Same id space as the live API. */
 export const CATALOG_SNAPSHOT: ApiProduct[] = [
   {
     "id": 1,
