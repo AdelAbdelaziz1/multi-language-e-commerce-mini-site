@@ -11,7 +11,7 @@ export type CartState = {
 
 const initialState: CartState = { lines: [], coupon: null };
 
-/** Lines saved before variants existed have no key; rebuild it so they keep working. */
+/** Rebuilds the key on lines saved before variants existed. */
 function withKey(line: CartLine): CartLine {
   return line.key ? line : { ...line, key: cartLineKey(line.id, line.colorId, line.sizeId) };
 }
