@@ -7,11 +7,7 @@ import { money } from '@/lib/pricing';
 import { readOrders, type StoredOrder } from '@/lib/orders';
 import { useHydrated } from '@/hooks/useHydrated';
 
-/**
- * Order history. The orders live in this browser's localStorage, so the list is
- * read after mount: the server renders the empty shell and nothing about the
- * stored data is part of the HTML or the hydration pass.
- */
+/** Order history from localStorage, read after mount so nothing of it is in the HTML. */
 export function OrdersPage() {
   const t = useTranslations('orders');
   const locale = useLocale();
