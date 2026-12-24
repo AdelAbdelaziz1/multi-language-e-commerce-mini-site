@@ -17,7 +17,6 @@ export default async function DemoPaymentRoute({ params }: { params: Promise<{ l
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // The draft is signed and http-only, so it cannot be edited in the browser.
   const draft = await readDraft();
   if (!draft) redirect(`/${locale}/checkout`);
 
