@@ -14,10 +14,7 @@ type Props = {
   compact?: boolean;
 };
 
-/**
- * Colour and size pickers, driven by `/api/products/[id]/variants`.
- * Shared by the product page and the quick-view modal.
- */
+/** Colour and size pickers, shared by the product page and the quick view. */
 export function VariantPicker({
   catalog,
   status,
