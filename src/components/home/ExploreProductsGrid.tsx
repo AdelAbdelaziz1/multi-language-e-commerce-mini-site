@@ -32,8 +32,7 @@ export function ExploreProductsGrid({
     (next: number) => {
       setPage(next);
 
-      // The arrows sit above the grid; after scrolling down the page the new
-      // products would swap off-screen, so bring the section back into view.
+      // The arrows sit above the grid, so bring the section back into view after scrolling.
       const section = sectionRef.current;
       if (section && section.getBoundingClientRect().top < 0) {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
