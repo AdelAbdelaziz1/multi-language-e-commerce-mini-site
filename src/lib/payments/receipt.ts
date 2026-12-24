@@ -14,9 +14,7 @@ function secret() {
   const value = process.env.PAYMENT_SESSION_SECRET;
   if (value) return value;
   if (process.env.NODE_ENV === 'production') {
-    // The demo key is in the source, so anyone could forge a draft or a paid
-    // receipt with it. A per-process key cannot be forged; the cost is that a
-    // payment in progress is lost if the server restarts mid-flow.
+    // The demo key is in the source, so a per-process key is used instead; a payment in progress is lost on restart.
     if (!ephemeralSecret) {
       ephemeralSecret = randomBytes(32).toString('base64url');
       console.warn(
@@ -65,10 +63,7 @@ const cookieOptions = {
   maxAge: MAX_AGE,
 };
 
-/*
- * A large order does not fit in one cookie (browsers drop anything above ~4KB),
- * so the signed value is split into numbered chunks and joined on read.
- */
+/* Browsers drop cookies over ~4KB, so the signed value is split into numbered chunks. */
 const CHUNK = 3500;
 const MAX_CHUNKS = 4;
 
