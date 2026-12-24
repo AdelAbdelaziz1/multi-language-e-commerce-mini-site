@@ -11,13 +11,7 @@ export type CheckoutResult =
   | { ok: true; redirect: string }
   | { ok: false; fieldErrors?: Record<string, string>; message?: string };
 
-/**
- * Starts a checkout.
- *
- * Card payments go to the provider first: Stripe Checkout when a secret key is
- * configured, otherwise the built-in demo payment page. Bank transfer and cash
- * on delivery place the order immediately and settle later.
- */
+/** Card payments go to the provider first; bank transfer and cash on delivery place the order now. */
 export async function startCheckout(input: CheckoutInput): Promise<CheckoutResult> {
   const built = await buildDraft(input);
   if (!built.ok) return built;
@@ -56,11 +50,7 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
   return { ok: true, redirect: `/${draft.locale}/checkout/success` };
 }
 
-/**
- * Settles the built-in demo card page. The card is validated again on the
- * server, only the brand and last four digits are kept, and the amount comes
- * from the signed draft the server wrote, not from the browser.
- */
+/** Settles the demo card page: revalidated on the server, amount from the signed draft. */
 export async function confirmDemoPayment(input: unknown): Promise<CheckoutResult> {
   const parsed = cardSchema.safeParse(input);
   if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(cardSchema, input) };
