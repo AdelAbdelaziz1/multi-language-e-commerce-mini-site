@@ -1,4 +1,4 @@
-/** FakeStoreAPI is English only, so Arabic titles are overlaid locally by product id. */
+/** Arabic titles, overlaid locally by product id. */
 export const PRODUCT_NAMES_AR: Record<number, string> = {
   1: 'حقيبة ظهر Fjallraven Foldsack رقم 1 (تتسع لحاسوب محمول 15 بوصة)',
   2: 'قميص رجالي كاجوال ضيق بقصة عصرية',
