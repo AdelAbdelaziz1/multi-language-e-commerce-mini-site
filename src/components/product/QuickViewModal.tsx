@@ -31,7 +31,6 @@ export function QuickViewModal() {
   const [pickedColorId, setColorId] = useState<string | null>(null);
   const [pickedSizeId, setSizeId] = useState<string | null>(null);
 
-  // Adjusting during render (React's pattern for a changed prop) keeps this out of an effect.
   const [seenId, setSeenId] = useState(product?.id);
   if (product?.id !== seenId) {
     setSeenId(product?.id);
