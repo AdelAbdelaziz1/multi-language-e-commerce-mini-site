@@ -31,9 +31,7 @@ export function QuickViewModal() {
   const [pickedColorId, setColorId] = useState<string | null>(null);
   const [pickedSizeId, setSizeId] = useState<string | null>(null);
 
-  // A new product starts from its own defaults, not the last product's picks.
-  // Adjusting during render (React's own pattern for a changed prop) keeps this
-  // out of an effect, so there is no extra commit or lint violation.
+  // Adjusting during render (React's pattern for a changed prop) keeps this out of an effect.
   const [seenId, setSeenId] = useState(product?.id);
   if (product?.id !== seenId) {
     setSeenId(product?.id);
