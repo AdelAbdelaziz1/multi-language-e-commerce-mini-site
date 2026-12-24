@@ -48,7 +48,6 @@ export function WishlistCard({
       }),
     );
     toast.success(t('added'));
-    // From the wishlist this is a move; a recommendation is only added.
     if (variant === 'wishlist') {
       dispatch(wishlistRemoved(product.id));
       return;
