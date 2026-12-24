@@ -1,4 +1,4 @@
-/** Variants come from the store's own API; FakeStoreAPI has no colour or size data. */
+/** Variants come from the store's own API. */
 
 export type VariantColor = {
   id: string;
