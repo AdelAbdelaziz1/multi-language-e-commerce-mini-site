@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 
-/** Loaded on demand: the modal (and HeroUI with it) stays out of the first bundle. */
+/** Loads the quick-view modal on demand. */
 const QuickViewModal = dynamic(
   () => import('./QuickViewModal').then((mod) => mod.QuickViewModal),
   { ssr: false },
