@@ -22,7 +22,6 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
   const status = isSubmitting ? 'sending' : sent ? 'sent' : 'idle';
 
-  // No backend yet: the form reports success locally and clears itself.
   const submit = handleSubmit(async () => {
     await new Promise((resolve) => setTimeout(resolve, 700));
     reset(EMPTY);
