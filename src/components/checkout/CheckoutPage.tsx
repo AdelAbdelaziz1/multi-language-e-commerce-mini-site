@@ -41,7 +41,6 @@ const radioCls =
 const redBtn =
   'flex h-14 items-center justify-center gap-2 rounded bg-[#DB4444] text-base font-medium text-[#FAFAFA] transition hover:bg-[#A82F2F] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444]';
 
-/** Payment marks from Figma frame 836: 42x28 each, 8px apart. */
 const BANK_LOGOS = [
   { name: 'bkash', src: '/images/payments/bkash.png' },
   { name: 'visa', src: '/images/payments/visa.png' },
@@ -112,8 +111,7 @@ export function CheckoutPage({ paymentMode }: { paymentMode: PaymentMode }) {
   };
 
   const placeOrder = () => {
-    // The shipping form is hidden on step 2, so validate again before sending:
-    // a parse error here would otherwise swallow the click with no feedback.
+    // The shipping form is hidden on step 2, so validate again before sending.
     const parsed = shippingSchema.safeParse(getValues());
     if (!parsed.success) {
       setStep(1);
@@ -132,8 +130,7 @@ export function CheckoutPage({ paymentMode }: { paymentMode: PaymentMode }) {
 
     setBanner(null);
     startTransition(async () => {
-      // The server re-prices and re-validates everything; this only says what
-      // the shopper wants.
+      // The server re-prices everything; this only says what the shopper wants.
       const result = await startCheckout({
         locale,
         method: payment,
