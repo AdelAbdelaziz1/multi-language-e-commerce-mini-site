@@ -2,11 +2,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-/**
- * Editorial tiles: the copy, the artwork and the layout are chosen by hand, so
- * they live here rather than behind the products API. Only the destination is
- * a real route.
- */
+/** Editorial tiles written by hand; only the destination is a real route. */
 const TILES = [
   {
     id: 'ps5',
@@ -42,7 +38,6 @@ const TILES = [
     image: '/images/new-arrival/speakers.png',
     wrapper: 'h-[300px] sm:h-[284px]',
     bg: 'bg-black',
-    /* Figma frame 687: 270x284 tile, art 201x203 centred, copy 191 wide at x=24. */
     imageBox:
       'left-1/2 top-[6%] h-[56%] w-[70%] -translate-x-1/2 sm:top-1/2 sm:h-[71.5%] sm:w-[74.4%] sm:-translate-y-1/2',
     imageFit: 'object-contain',
