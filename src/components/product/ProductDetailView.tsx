@@ -9,11 +9,7 @@ import type { ProductDetail } from '@/services/products';
 import { ProductGallery } from './ProductGallery';
 import { ProductInfo } from './ProductInfo';
 
-/**
- * Owns the picked variant so the gallery and the pickers stay in sync: choosing
- * a colour swaps the photo (a per-colour photo when the API has one, a tint of
- * the base photo until then).
- */
+/** Owns the picked variant so the gallery and the pickers stay in sync. */
 export function ProductDetailView({
   product,
   children,
