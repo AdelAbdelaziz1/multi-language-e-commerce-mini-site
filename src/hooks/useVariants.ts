@@ -9,21 +9,16 @@ export type VariantsState = {
   reload: () => void;
 };
 
-/**
- * Reads the store's variant API for one product. It runs on the client only, so
- * the page shell still renders and streams while the pickers load.
- */
+/** Reads the variant API for one product, client-side only. */
 export function useVariants(productId: string): VariantsState {
-  // The answer is stored with the request it belongs to, so a stale product's
-  // colours are never shown while the next one loads.
+  // Stored with the request it belongs to, so a stale product's colours never show.
   const [result, setResult] = useState<{ key: string; catalog: VariantCatalog | null } | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   const reload = useCallback(() => setAttempt((value) => value + 1), []);
 
   useEffect(() => {
-    // The quick-view host is mounted on every page with no product selected.
-    // An empty id used to request /api/products/variants and log a 404 on each load.
+    // The quick-view host mounts with no product selected, so skip the empty id.
     if (!productId) return;
 
     const controller = new AbortController();
