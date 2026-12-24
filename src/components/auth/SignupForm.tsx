@@ -48,7 +48,6 @@ export function SignupForm({ locale }: { locale: string }) {
     ...Object.fromEntries(Object.entries(clientErrors).map(([key, value]) => [key, value.message])),
   };
 
-  // The browser validates first; the server action validates again.
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
