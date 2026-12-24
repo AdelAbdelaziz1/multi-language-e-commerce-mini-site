@@ -15,7 +15,6 @@ const TILES = [
     imageFit: 'object-contain object-top lg:object-bottom',
     glow: false,
     flip: false,
-    /* Mirrored in RTL so the dark console, not the white one, sits under the copy. */
     flipRtl: true,
     textBox: 'p-6 sm:p-8',
   },
@@ -109,7 +108,6 @@ export function NewArrival() {
               />
             </div>
 
-            {/* Keeps the copy readable over the artwork. */}
             <div
               aria-hidden
               className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
@@ -123,7 +121,6 @@ export function NewArrival() {
                 <p className="text-sm leading-[21px] text-[#FAFAFA]">{t(`tiles.${tile.id}.text`)}</p>
               </div>
 
-              {/* The link covers the whole card, so the artwork is clickable too. */}
               <Link
                 href={tile.href}
                 className="text-base font-medium text-white underline decoration-white/50 underline-offset-4 transition-colors after:absolute after:inset-0 after:content-[''] hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
