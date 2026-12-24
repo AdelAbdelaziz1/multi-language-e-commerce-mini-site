@@ -15,7 +15,7 @@ export function getApiCategory(slug: string): ApiCategory | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
-/** The Figma sidebar. Five departments have no products, so they render an empty state, not a 404. */
+/** The sidebar from the Figma design. */
 export type SidebarLink = {
   slug: string;
   labelKey: string;
