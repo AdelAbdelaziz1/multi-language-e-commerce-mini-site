@@ -10,8 +10,6 @@ export type TeamMember = {
   socials: { label: string; href: string; kind: 'twitter' | 'instagram' | 'linkedin' }[];
 };
 
-const SLIDES = 5;
-
 function SocialIcon({ kind }: { kind: 'twitter' | 'instagram' | 'linkedin' }) {
   if (kind === 'twitter') {
     return (
@@ -32,24 +30,24 @@ function SocialIcon({ kind }: { kind: 'twitter' | 'instagram' | 'linkedin' }) {
   );
 }
 
-/** Rotates the roster for each slide. */
-function slideMembers(members: TeamMember[], slide: number) {
-  if (members.length === 0) return [];
-  return Array.from({ length: Math.min(3, members.length) }, (_, i) => members[(slide + i) % members.length]);
-}
-
 export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'ltr' | 'rtl' }) {
+  const count = members.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
 
-  const go = useCallback((next: number) => setIndex(((next % SLIDES) + SLIDES) % SLIDES), []);
+  const go = useCallback(
+    (next: number) => setIndex(count === 0 ? 0 : ((next % count) + count) % count),
+    [count],
+  );
 
   useEffect(() => {
-    if (paused) return;
-    const id = window.setInterval(() => setIndex((current) => (current + 1) % SLIDES), 6000);
+    if (paused || count < 2) return;
+    const id = window.setInterval(() => setIndex((current) => (current + 1) % count), 6000);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, count]);
+
+  if (count === 0) return null;
 
   return (
     <div
@@ -83,69 +81,65 @@ export function TeamCarousel({ members, dir }: { members: TeamMember[]; dir: 'lt
           className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
           style={{ transform: `translateX(${(dir === 'rtl' ? 1 : -1) * index * 100}%)` }}
         >
-          {Array.from({ length: SLIDES }).map((_, slide) => (
+          {members.map((member, slide) => (
             <div
-              key={slide}
-              className="w-full shrink-0"
+              key={member.name}
+              className="flex w-full shrink-0 justify-center"
               aria-hidden={slide !== index}
               inert={slide !== index}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${slide + 1} / ${SLIDES}`}
+              aria-label={`${slide + 1} / ${count}`}
             >
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
-                {slideMembers(members, slide).map((member, position) => (
-                  <article key={`${slide}-${position}`} className="flex flex-col gap-8">
-                    <div className="relative h-[320px] w-full overflow-hidden rounded bg-[#F5F5F5] sm:h-[380px] lg:h-[430px]">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 370px"
-                        className="object-cover object-top"
-                      />
-                    </div>
+              <article className="flex w-full max-w-[370px] flex-col gap-8">
+                <div className="relative h-[320px] w-full overflow-hidden rounded bg-[#F5F5F5] sm:h-[380px] lg:h-[430px]">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 370px"
+                    className="object-cover object-top"
+                  />
+                </div>
 
-                    <div className="flex flex-col gap-4">
-                      <div className="flex flex-col gap-2">
-                        <h3 className="text-2xl font-medium leading-[30px] tracking-[0.04em] text-black lg:text-[32px]">
-                          {member.name}
-                        </h3>
-                        <p className="text-base leading-6 text-black">{member.role}</p>
-                      </div>
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-2xl font-medium leading-[30px] tracking-[0.04em] text-black lg:text-[32px]">
+                      {member.name}
+                    </h3>
+                    <p className="text-base leading-6 text-black">{member.role}</p>
+                  </div>
 
-                      <div className="flex items-center gap-4">
-                        {member.socials.map((social) => (
-                          <a
-                            key={social.label}
-                            href={social.href}
-                            aria-label={`${member.name} · ${social.label}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-black transition-colors hover:text-[#DB4444] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DB4444]"
-                          >
-                            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="currentColor">
-                              <SocialIcon kind={social.kind} />
-                            </svg>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                  <div className="flex items-center gap-4">
+                    {member.socials.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        aria-label={`${member.name} · ${social.label}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-black transition-colors hover:text-[#DB4444] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DB4444]"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="currentColor">
+                          <SocialIcon kind={social.kind} />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
             </div>
           ))}
         </div>
       </div>
 
       <div className="mt-10 flex items-center justify-center gap-3">
-        {Array.from({ length: SLIDES }).map((_, dot) => (
+        {members.map((member, dot) => (
           <button
-            key={dot}
+            key={member.name}
             type="button"
             onClick={() => go(dot)}
-            aria-label={`${dot + 1} / ${SLIDES}`}
+            aria-label={`${dot + 1} / ${count}`}
             aria-current={dot === index}
             className={`inline-block rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444] ${
               dot === index ? 'size-4 border-2 border-black/30 bg-[#DB4444]' : 'size-3 bg-black/30 hover:bg-black/50'
