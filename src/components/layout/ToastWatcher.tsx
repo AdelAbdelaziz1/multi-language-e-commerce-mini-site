@@ -4,10 +4,7 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
-/**
- * Server actions redirect with `?toast=login|logout`, so the message survives
- * the navigation. The flag is removed from the URL once it has fired.
- */
+// Server actions redirect with ?toast=login|logout, so the message survives the navigation.
 export function ToastWatcher() {
   const t = useTranslations('toast');
 
