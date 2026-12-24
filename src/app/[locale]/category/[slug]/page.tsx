@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/category/${canonical}`,
     title: name,
     description: t('description', { name }),
-    // Departments with no products yet should not be indexed.
     index: Boolean(getApiCategory(canonical)),
   });
 }
@@ -41,7 +40,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { sort } = await searchParams;
   setRequestLocale(locale);
 
-  // Resolved before streaming, so an unknown slug still returns a real 404.
   const canonical = resolve(slug);
   if (!canonical) notFound();
 
