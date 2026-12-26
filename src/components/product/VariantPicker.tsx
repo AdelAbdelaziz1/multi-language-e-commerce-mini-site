@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import type { VariantCatalog } from '@/lib/variants';
+import { orderSizes, type VariantCatalog } from '@/lib/variants';
 
 type Props = {
   catalog: VariantCatalog | null;
@@ -68,7 +68,7 @@ export function VariantPicker({
   }
 
   const colors = catalog.colors;
-  const sizes = catalog.sizes;
+  const sizes = orderSizes(catalog.sizes);
 
   return (
     <>
@@ -126,13 +126,17 @@ export function VariantPicker({
                   }
                   disabled={!size.inStock}
                   onClick={() => onSize(size.id)}
-                  className={`h-9 min-w-9 rounded px-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444] ${
+                  className={`grid h-9 min-w-9 place-items-center rounded border px-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444] ${
                     selected
-                      ? 'bg-[#DB4444] text-white'
-                      : 'border border-black/40 text-black hover:border-black'
-                  } ${size.inStock ? '' : 'cursor-not-allowed border-dashed text-black/60 line-through hover:border-black/20'}`}
+                      ? 'border-[#DB4444] bg-[#DB4444] text-white'
+                      : size.inStock
+                        ? 'border-black/40 text-black hover:border-black'
+                        : 'cursor-not-allowed border-dashed border-black/30 bg-black/5 text-black/40'
+                  }`}
                 >
-                  {size.label}
+                  <span dir="ltr" className="inline-block">
+                    {size.label}
+                  </span>
                 </button>
               );
             })}
