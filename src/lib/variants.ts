@@ -16,6 +16,48 @@ export type VariantSize = {
   inStock: boolean;
 };
 
+/** The one size run: smallest first, the order a shopper reads them in. */
+export const SIZE_RUN = ['XS', 'S', 'M', 'L', 'XL'] as const;
+
+type SizeLabel = (typeof SIZE_RUN)[number];
+
+/** Everything the catalogue might call a size, mapped to its one label. */
+const SIZE_ALIASES: Partial<Record<string, SizeLabel>> = {
+  xs: 'XS',
+  xsmall: 'XS',
+  'extra small': 'XS',
+  'صغير جدا': 'XS',
+  s: 'S',
+  small: 'S',
+  'صغير': 'S',
+  m: 'M',
+  medium: 'M',
+  'متوسط': 'M',
+  'وسط': 'M',
+  l: 'L',
+  large: 'L',
+  'كبير': 'L',
+  xl: 'XL',
+  xlarge: 'XL',
+  'extra large': 'XL',
+  'كبير جدا': 'XL',
+};
+
+/** One label per size, so every product shows the same XS / S / M / L / XL run. */
+export function normaliseSizeLabel(label: string): string {
+  const key = label.trim().toLowerCase().replace(/[\s_-]+/g, ' ').replace(/\.$/, '');
+  return SIZE_ALIASES[key] ?? SIZE_ALIASES[key.replace(/ /g, '')] ?? label.trim();
+}
+
+/** Canonical order; anything the run does not know keeps its place at the end. */
+export function orderSizes(sizes: VariantSize[]): VariantSize[] {
+  const rank = (label: string) => {
+    const index = SIZE_RUN.indexOf(normaliseSizeLabel(label) as SizeLabel);
+    return index === -1 ? SIZE_RUN.length : index;
+  };
+  return [...sizes].sort((a, b) => rank(a.label) - rank(b.label));
+}
+
 export type VariantCatalog = {
   productId: string;
   colors: VariantColor[];
