@@ -1,6 +1,6 @@
 import 'server-only';
 import { getProduct } from '@/services/products';
-import type { VariantCatalog, VariantColor, VariantSize } from '@/lib/variants';
+import { SIZE_RUN, normaliseSizeLabel, type VariantCatalog, type VariantColor, type VariantSize } from '@/lib/variants';
 
 /** The demo variant inventory. */
 
@@ -34,7 +34,6 @@ const GENERAL_PALETTE: Palette[] = [
 ];
 
 const CLOTHING = new Set(["women's clothing", "men's clothing"]);
-const SIZE_RUN = ['XS', 'S', 'M', 'L', 'XL'];
 const DEFAULT_SIZE_INDEX = 2;
 
 function paletteFor(category: string) {
@@ -73,8 +72,8 @@ function sizesFor(productId: string, category: string): VariantSize[] {
   if (!CLOTHING.has(category)) return [];
   const seed = seedOf(productId);
   return SIZE_RUN.map((label, index) => ({
-    id: label.toLowerCase(),
-    label,
+    id: normaliseSizeLabel(label).toLowerCase(),
+    label: normaliseSizeLabel(label),
     inStock: index === DEFAULT_SIZE_INDEX || (seed + index) % 9 !== 0,
   }));
 }
